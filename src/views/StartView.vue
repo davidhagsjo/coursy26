@@ -21,9 +21,10 @@
       {{ uiLabels.toCards }}
       </router-link>
 
-    <a href="">
-      {{ uiLabels.about }}
-    </a>
+    <router-link to ="/chatwindow">
+      {{ uiLabels.toChatWindow }}
+    </router-link>>
+
     <a href="">FAQ</a>
   </ResponsiveNav>
   <h1>{{ uiLabels["sales-pitch"] }}</h1>
