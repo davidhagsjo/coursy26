@@ -16,6 +16,11 @@
     <router-link to="/create/">
       {{ uiLabels.createPoll }}
     </router-link>
+
+    <router-link to="/onecard/">
+      {{ uiLabels.toCards }}
+      </router-link>
+
     <a href="">
       {{ uiLabels.about }}
     </a>
