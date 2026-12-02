@@ -5,7 +5,7 @@
     </div>
     <div class="logo">
       <img src="/img/logo.png">
-      Coursy course polling tool 
+      {{ uiLabels.FindYourEducation }} 
       <img src="../assets/logo.svg">
     </div>
   </header>
@@ -24,8 +24,8 @@
   <h1>{{ uiLabels["sales-pitch"] }}</h1>
   <h2>{{ uiLabels.subHeading }}</h2>
   <label>
-    Write poll id: 
-    <input type="text" v-model="newPollId">
+    {{ uiLabels.ChatWithStudent }}
+    <input type="text" v-model="newPollId" placeholder="Name">
   </label>
   <router-link v-bind:to="'/lobby/' + newPollId">
     {{ uiLabels.participatePoll }}
