@@ -43,6 +43,11 @@ const router = createRouter({
       path: '/chatwindow/',
       name: 'ChatWindowView',
       component: () => import('../views/ChatWindowView.vue')
+    },
+    {
+      path: "/sts",
+      name: "sts",
+      component: () => import('../views/STSView.vue')
     }
   ]
 })
