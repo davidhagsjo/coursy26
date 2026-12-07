@@ -4,7 +4,7 @@
     <header>
         <img v-bind:src="card.url" v-bind:alt="card.name">
         <h1>{{card.name}}</h1>
-        <h2>{{card.hp}} HP</h2>
+        <h2>{{card.hp}} hp</h2>
     </header>
 
    
@@ -33,10 +33,28 @@ export default {
 
 
 <style scoped>
+
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+
 .cardItem {
-    padding: 20px;
+    padding: 15px;
     margin: 20px;
-    background-color: rgb(84, 204, 241);
+    background-color: rgba(203, 211, 213, 0.591);
+    width: 65rem;
+    height: 35rem;
+}
+
+.cardContent {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    grid-gap: 5.5rem;
+    margin-top: 3rem;
+    margin-left: 4rem;
+    margin-right: 4rem;
+    text-align: left;
+    font-family: 'Work Sans', sans-serif;
 }
 
 
@@ -44,32 +62,39 @@ header{
     overflow: hidden;
     position: relative;
     width: 100%;
+    background-color: #000;
 
 }
 header h1 {
     position: absolute;
-    top: 3.5rem;
-    left: 4rem;
-    width: 50rem;
+    top: 1.5rem;
+    left: 2rem;
+    width: 60rem;
     margin: 0 auto;
     text-align: left;
     color: white;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 450;
 
 }
 
 header h2 {
     position: absolute;
-    top: 7rem;
-    left: 4rem;
+    top: 4.5rem;
+    left: 2rem;
     width: 50rem;
     margin: 0 auto;
     text-align: left;
     color: white;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: normal;
 
 }
 
 header img {
     width: 100%;
+    opacity: 0.7;
+
 }
 
 
