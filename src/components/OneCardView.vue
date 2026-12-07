@@ -39,9 +39,9 @@ export default {
 
 .cardItem {
     padding: 15px;
-    margin: 20px;
+    margin: 0px 20px 20px 20px;
     background-color: rgba(203, 211, 213, 0.591);
-    width: 65rem;
+    width: 100%;
     height: 35rem;
 }
 
@@ -69,7 +69,7 @@ header h1 {
     position: absolute;
     top: 1.5rem;
     left: 2rem;
-    width: 60rem;
+    width: 100%;
     margin: 0 auto;
     text-align: left;
     color: white;
