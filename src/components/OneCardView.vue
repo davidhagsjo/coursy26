@@ -12,7 +12,7 @@
     <p>{{card.about}}</p>
     <p>{{card.career}}</p>
     <p>{{card.international}}</p>
-    <p>{{card.forYou}}</p>
+    <p>{{ card.forYou }}</p>
 
 
 </div>
@@ -38,11 +38,12 @@ export default {
 
 
 .cardItem {
-    padding: 15px;
-    margin: 20px;
+    padding: 20px;
+    margin: 0px 20px 40px 20px;
     background-color: rgba(203, 211, 213, 0.591);
     width: 65rem;
     height: 35rem;
+    width: 100%;
 }
 
 .cardContent {
@@ -69,7 +70,7 @@ header h1 {
     position: absolute;
     top: 1.5rem;
     left: 2rem;
-    width: 60rem;
+    width: 100%;
     margin: 0 auto;
     text-align: left;
     color: white;
