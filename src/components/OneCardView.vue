@@ -12,7 +12,7 @@
     <p>{{card.about}}</p>
     <p>{{card.career}}</p>
     <p>{{card.international}}</p>
-    <p>{{ card.forYou }}</p>
+    <p>{{card.forYou}}</p>
 
 
 </div>
