@@ -38,10 +38,10 @@ export default {
 
 
 .cardItem {
-    padding: 20px;
-    margin: 0px 20px 40px 20px;
+    padding: 15px;
+    margin: 20px;
     background-color: rgba(203, 211, 213, 0.591);
-    width: 65rem;
+    width: 100%;
     height: 35rem;
     width: 100%;
 }
