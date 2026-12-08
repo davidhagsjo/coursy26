@@ -1,21 +1,16 @@
+let onlineExperts = {};
+
 function sockets(io, socket, data, staticData) {
   
   socket.on('getUILabels', function(lang) {
     socket.emit('uiLabels', staticData.getUILabels(lang));
   });
 
-  socket.on('getRandomCourseQuestion', function(lang) {
-    socket.emit('randomCourseQuestion', staticData.getRandomCourseQuestion(lang));
-  });
-
   socket.on('createPoll', function(d) {
     data.createPoll(d.pollId, d.lang)
     socket.emit('pollData', data.getPoll(d.pollId));
-  });
-
-  socket.on('addQuestion', function(d) {
-    data.addQuestion(d.pollId, {q: d.q, a: d.a});
-    socket.emit('questionUpdate', data.activateQuestion(d.pollId));
+    onlineExperts[d.pollId] = socket.id;
+    io.emit('onlineExpertsUpdate', onlineExperts);
   });
 
   socket.on('joinPoll', function(pollId) {
@@ -28,19 +23,26 @@ function sockets(io, socket, data, staticData) {
     data.participateInPoll(d.pollId, d.name);
     io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
   });
-  socket.on('startPoll', function(pollId) {
-    io.to(pollId).emit('startPoll');
-  })
-  socket.on('runQuestion', function(d) {
-    let question = data.activateQuestion(d.pollId, d.questionNumber);
-    io.to(d.pollId).emit('questionUpdate', question);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
+
+  socket.on('sendChatMessage', function(d) {
+    io.to(d.roomId).emit('chatMessage', {
+      sender: d.sender,
+      message: d.message
+    });
   });
 
-  socket.on('submitAnswer', function(d) {
-    data.submitAnswer(d.pollId, d.answer);
-    io.to(d.pollId).emit('submittedAnswersUpdate', data.getSubmittedAnswers(d.pollId));
-  }); 
+  socket.on('getExpertStatus', function() {
+    socket.emit('onlineExpertsUpdate', onlineExperts);
+  });
+
+  socket.on('expertOffline', function() {
+    for (let expertID in onlineExperts) {
+      if (onlineExperts[expertID] === socket.id) {
+        delete onlineExperts[expertID];
+        io.emit('onlineExpertsUpdate', onlineExperts);
+      }
+    }
+  });
 }
 
 export { sockets };

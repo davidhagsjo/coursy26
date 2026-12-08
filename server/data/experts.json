@@ -1,0 +1,5 @@
+[
+    {"id": "STS", "name": "System i teknik och samhälle" },
+    {"id": "ES", "name": "Energisystem"},
+    {"id": "SYV", "name" : "Studievägledare"}
+]

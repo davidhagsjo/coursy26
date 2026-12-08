@@ -11,5 +11,12 @@
 	"changeLanguage": "Change to english",
 	"toChatWindow": "To Chat Window",
 	"participateInPoll": "Participate in poll",
-	"toCards": "To cards"
+	"toCards": "To cards",
+	"startChat": "Start chat",
+	"sendMessage": "Send message",
+	"LobbyHeader": "Chat with an expert",
+	"LobbySubHeader": "Ask questions about your education and get answers from an expert.",
+	"NowChattingWith": "Now chatting with",
+	"ChooseProgram": "Choose program",
+	"disconnect": "Disconnect"
 }

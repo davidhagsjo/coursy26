@@ -11,5 +11,12 @@
 	"changeLanguage": "Byt till svenska",
 	"toChatWindow": "Till chatten",
 	"participateInPoll": "Delta i enkäten",
-	"toCards": "Till korten"
+	"toCards": "Till korten",
+	"startChat": "Starta chatt",
+	"sendMessage": "Skicka meddelande",
+	"LobbyHeader": "Chatta med en expert",
+	"LobbySubHeader": "Ställ frågor om din utbildning och få svar från en expert.",
+	"NowChattingWith": "Chattar nu med",
+	"ChooseProgram": "Välj program",
+	"disconnect": "Koppla från"
 }
