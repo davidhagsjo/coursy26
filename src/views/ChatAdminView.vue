@@ -13,17 +13,8 @@
         <input v-for="(_, i) in answers" 
                v-model="answers[i]" 
                v-bind:key="'answer' + i">
-        <button v-on:click="addAnswer">
-          Add answer alternative
-        </button>
       </div>
     </div>
-    <button v-on:click="addQuestion">
-      Add question
-    </button>
-    <button v-on:click="getRandomCourseQuestion">
-      {{ uiLabels.randomCourseQuestion }}
-    </button>
     <input type="number" v-model="questionNumber">
     <button v-on:click="startPoll">
       Start poll
@@ -71,15 +62,6 @@ export default {
     },
     startPoll: function () {
       socket.emit("startPoll", this.pollId)
-    },
-    addQuestion: function () {
-      socket.emit("addQuestion", {pollId: this.pollId, q: this.question, a: this.answers } )
-    },
-    getRandomCourseQuestion: function () {
-      socket.emit("getRandomCourseQuestion", this.lang);
-    },
-    addAnswer: function () {
-      this.answers.push("");
     },
     runQuestion: function () {
       socket.emit("runQuestion", {pollId: this.pollId, questionNumber: this.questionNumber})

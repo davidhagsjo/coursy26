@@ -13,15 +13,15 @@
     <button v-on:click="switchLanguage">
       {{ uiLabels.changeLanguage }}
     </button>
-    <router-link to="/create/">
-      {{ uiLabels.createPoll }}
+    <router-link to="/adminChat/">
+      {{ uiLabels.adminView }}
     </router-link>
 
     <router-link to="/onecard/">
       {{ uiLabels.toCards }}
       </router-link>
 
-    <router-link to ="/chatwindow">
+    <router-link to ="/lobby/">
       {{ uiLabels.toChatWindow }}
     </router-link>>
 
@@ -29,11 +29,7 @@
   </ResponsiveNav>
   <h1>{{ uiLabels["sales-pitch"] }}</h1>
   <h2>{{ uiLabels.subHeading }}</h2>
-  <label>
-    {{ uiLabels.ChatWithStudent }}
-    <input type="text" v-model="newPollId" placeholder="Name">
-  </label>
-  <router-link v-bind:to="'/lobby/' + newPollId">
+  <router-link v-bind:to="'/lobby/'">
     {{ uiLabels.participatePoll }}
   </router-link>
 </template>

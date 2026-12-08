@@ -15,14 +15,14 @@ const router = createRouter({
       component: () => import('../views/PollView.vue')
     },
     {
-      path: '/lobby/:id',
+      path: '/lobby/',
       name: 'LobbyView',
       component: () => import('../views/LobbyView.vue')
     },
     {
-      path: '/create/',
-      name: 'CreateView',
-      component: () => import('../views/CreateView.vue')
+      path: '/adminChat/',
+      name: 'ChatAdminView',
+      component: () => import('../views/ChatAdminView.vue')
     },
     {
       path: '/result/:id',
@@ -33,11 +33,6 @@ const router = createRouter({
       path: '/onecard/',
       name: 'OneCardView',
       component: () => import('../views/OneCardView.vue')
-    },
-    {
-      path: '/chatwindow/',
-      name: 'ChatWindowView',
-      component: () => import('../views/ChatWindowView.vue')
     }
   ]
 })
