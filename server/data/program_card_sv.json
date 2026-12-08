@@ -28,6 +28,7 @@
         "international" : "Över 50% av programmets studenter utnyttjar möjligheten till utlandsstudier.",
         "forYou" : "Vill du vara med och påverka den snabba teknologiska utvecklingen i en positiv riktning för hela samhället?  Då är detta program för dig!",
         "chat" : "Vill du chatta med en student från programmet? Klicka på chatta-knappen",
+        "behörighet" : "Ma 4, Fy 2, Ke 1",
 
         "about_titel" : "Om programmet",
         "career_titel" : "Karriärsmöjligheter",
@@ -191,7 +192,8 @@
         "about_titel" : "Om programmet",
         "career_titel" : "Karriärsmöjligheter",
         "international_titel" : "Internationella möjligheter",
-        "forYou_titel" : "För dig"
+        "forYou_titel" : "För dig",
+        "behörighet_titel" : "Behörighet:"
     }
 
 }
