@@ -43,10 +43,10 @@
           <div class="flip-card-inner" v-bind:style="rotation">
             <div class="flip-card-front">
               <Card
-              v-for="item in cards"
-              v-bind:key="item.id"
-              v-bind:card="item"
-              />
+                v-for="item in cards"
+                v-bind:key="item.id"
+                v-bind:card="item"
+                />
             </div>
             <div class="flip-card-back">
               <div class="cardItem">
@@ -55,7 +55,6 @@
             </div>
           </div>
         </div>
-
         <!--Här börjar resten av sidan med information från respektive program, i det här fallet STS-programmet.-->
         <p class="intro">Hur förändrar ny teknik vårt samhälle? På STS kombinerar du ingenjörsvetenskap med kunskap om människor, miljö och samhällsutveckling för att förstå och utveckla framtidens tekniska system.</p>
   
@@ -172,8 +171,9 @@ export default {
         Card
     },
     data: function () {
+      console.log(this.$route.params.id);
         return {
-            cards: cardsData,
+            cards: [cardsData[this.$route.params.id]],
             rotation: {
                 transform: "rotateY(0deg)",
                 transition: "transform 0.6s"},
