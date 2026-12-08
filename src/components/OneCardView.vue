@@ -43,11 +43,12 @@
         </div>
     </div>
 
-    <div class = "vändKort">
-        <p> Klicka för att se kursfördelningar</p>
-    </div>
 
 </div>
+    <div class = "behörighet">
+        <h4> {{ card.behörighet_titel }}</h4>
+        <p>{{card.behörighet}}</p>
+    </div>
 </div>
 </template>
 
@@ -82,7 +83,6 @@ export default {
     background-color: rgba(229, 227, 227, 0.754);
     width: 100%;
     height: 35rem;
-    width: 100%;
     border-radius: 10px;
 }
 
@@ -129,10 +129,19 @@ export default {
     width: 100%;
     font-family: 'Work Sans', sans-serif;
     margin: 0 0 0.2rem 0;
-
-
 }
 
+.behörighet {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-left: 36rem;
+    margin-top: 3rem;
+}
+
+.behörighet h4, p {
+    margin: 0;
+}
 
 header{
     overflow: hidden;
