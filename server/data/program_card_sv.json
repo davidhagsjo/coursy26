@@ -1,0 +1,12 @@
+[
+    {
+        "id" : "TST2Y",
+        "name" : "Civilingenjörsprogrammet i system i teknik och samhälle",
+        "hp" : 300,
+        "url" : "/img/bildSTS.jpg",
+        "about" : "Här skriver vi kort vad programmet handlar om",
+        "career" : "Här skriver vi kort om vilka yrken man kan arbeta med efter programmet",
+        "international" : "Här skriver vi kort om möjligheter till utlandsstudier",
+        "forYou" : "Här skriver vi kort om vilka som kan passa för programmet"
+    }
+]

@@ -33,6 +33,11 @@ const router = createRouter({
       path: '/onecard/',
       name: 'OneCardView',
       component: () => import('../views/OneCardView.vue')
+    },
+    {
+      path: '/chatwindow/',
+      name: 'ChatWindowView',
+      component: () => import('../views/ChatWindowView.vue')
     }
   ]
 })

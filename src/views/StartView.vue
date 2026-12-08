@@ -17,7 +17,7 @@
       {{ uiLabels.adminView }}
     </router-link>
 
-    <router-link to="/onecard/">
+    <router-link to="/programcard/">
       {{ uiLabels.toCards }}
       </router-link>
 
