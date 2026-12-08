@@ -4,7 +4,9 @@
     <header>
         <img v-bind:src="card.url" v-bind:alt="card.name">
         <h1>{{card.name}}</h1>
-        <h2>{{card.hp}} hp</h2>
+        <h2>{{card.hp}} <br>
+            {{ card.tid }} 
+        </h2>
     </header>
 
    
@@ -72,7 +74,7 @@ export default {
 .cardItem {
     padding: 0rem;
     margin: 0 20px 20px 20px;
-    background-color: rgba(203, 211, 213, 0.591);
+    background-color: rgba(229, 227, 227, 0.754);
     width: 100%;
     height: 35rem;
     width: 100%;
@@ -150,6 +152,7 @@ header h1 {
     color: white;
     font-family: 'Work Sans', sans-serif;
     font-weight: 450;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 
 }
 
@@ -163,6 +166,7 @@ header h2 {
     color: white;
     font-family: 'Work Sans', sans-serif;
     font-weight: normal;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 
 }
 

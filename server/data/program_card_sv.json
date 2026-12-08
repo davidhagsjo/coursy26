@@ -1,7 +1,9 @@
 {
     "TST2Y": {
         "name" : "Civilingenjörsprogrammet i system i teknik och samhälle",
-        "hp" : 300,
+        "hp" : "300 hp",
+        "tid" : "5 år heltidsstudier",
+        "start" : "Start: höstterminen",
         "url" : "/img/bildSTS.png",
         "about" : "Humaniora/ samhällsvetenskap, gedigen ingenjörsvetenskap, teknisk profiliering inom informationsteknologi och energisystem",
         "career" : "Konsult, smhällsbyggnad, projektledare, egenföretagare",
