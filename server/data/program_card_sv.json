@@ -1,13 +1,17 @@
-[
-    {
-        "id" : "TST2Y",
+{
+    "TST2Y": {
         "name" : "Civilingenjörsprogrammet i system i teknik och samhälle",
         "hp" : 300,
         "url" : "/img/bildSTS.png",
-        "about" : "Humaniora/ samhällsvetenskap, gedigen ingenjörsvetenskap, teknisk profiliering",
+        "about" : "Humaniora/ samhällsvetenskap, gedigen ingenjörsvetenskap, teknisk profiliering inom informationsteknologi och energisystem",
         "career" : "Konsult, smhällsbyggnad, projektledare, egenföretagare",
         "international" : "Över 50% av programmets studenter utnyttjar möjligheten till utlandsstudier.",
         "forYou" : "Vill du vara med och påverka den snabba teknologiska utvecklingen i en positiv riktning för hela samhället?  Då är detta program för dig!",
-        "chat" : "Vill du chatta med en student från programmet? Klicka på chatta-knappen"
+        "chat" : "Vill du chatta med en student från programmet? Klicka på chatta-knappen",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
     }
-]
+}

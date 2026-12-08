@@ -9,11 +9,41 @@
 
    
 <div class = "cardContent">
-    <p>{{card.about}}</p>
-    <p>{{card.career}}</p>
-    <p>{{card.international}}</p>
-    <p>{{ card.forYou }}</p>
+    <div class = "infoRow">
+        <img v-bind:src = "icons.about_image" alt="Om programmet" class="icon">
+        <div class = "infoText">
+        <h3 class="infoTitle">{{ card.about_titel }}</h3>
+        <p>{{card.about}}</p>
+        </div>
+    </div>
 
+
+    <div class = "infoRow">
+        <img v-bind:src = "icons.forYou_image" alt="För dig" class="icon">
+        <div class = "infoText">
+        <h3 class="infoTitle">{{ card.forYou_titel }}</h3>
+        <p>{{ card.forYou }}</p>
+        </div>
+    </div>
+    <div class = "infoRow">
+         <img v-bind:src = "icons.international_image" alt="Internationella möjligheter" class="icon">
+        <div class = "infoText">
+        <h3 class="infoTitle">{{ card.international_titel }}</h3>
+        <p>{{card.international}}</p>
+        </div>
+    </div>
+
+    <div class = "infoRow">
+        <img v-bind:src = "icons.career_image" alt="Karriärmöjligheter" class="icon">
+        <div class = "infoText">
+        <h3 class="infoTitle">{{ card.career_titel }}</h3>
+        <p>{{card.career}}</p>
+        </div>
+    </div>
+
+    <div class = "vändKort">
+        <p> Klicka för att se kursfördelningar</p>
+    </div>
 
 </div>
 </div>
@@ -21,11 +51,18 @@
 
 <script>
 
+import programCardIcons from '../../server/data/program_card_icons.json'
 
 export default {
     name: 'OneCardView',
     props: {
         card: Object
+    },
+
+    data: function () {
+        return {
+            icons: programCardIcons.program_card_icons
+        }
     },
 }
 
@@ -38,24 +75,60 @@ export default {
 
 
 .cardItem {
-    padding: 15px;
+    padding: 0rem;
     margin: 0 20px 20px 20px;
     background-color: rgba(203, 211, 213, 0.591);
     width: 100%;
     height: 35rem;
     width: 100%;
+    border-radius: 10px;
 }
 
 .cardContent {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: auto;
-    grid-gap: 5.5rem;
-    margin-top: 3rem;
+    grid-gap: 2.8rem;
+    margin-top: 1rem;
     margin-left: 4rem;
     margin-right: 4rem;
     text-align: left;
     font-family: 'Work Sans', sans-serif;
+}
+
+.infoRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.3rem;
+
+}
+
+.infoRow img {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 2rem;
+  
+}
+
+.infoText {
+    flex: 1;
+    min-width: 0;
+}
+
+.infoRow p {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.infoTitle {
+    font-size: 1.1rem;
+    width: 100%;
+    font-family: 'Work Sans', sans-serif;
+    margin: 0 0 0.2rem 0;
+
+
 }
 
 
@@ -64,6 +137,7 @@ header{
     position: relative;
     width: 100%;
     background-color: #000;
+    border-radius: 10px 10px 0 0;
 
 }
 header h1 {
@@ -92,9 +166,12 @@ header h2 {
 
 }
 
+
 header img {
     width: 100%;
     opacity: 0.7;
+    display: block;
+    border-radius: 10px 10px 0 0;
 
 }
 
