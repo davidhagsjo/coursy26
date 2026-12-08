@@ -48,6 +48,12 @@ const router = createRouter({
       path: "/sts",
       name: "sts",
       component: () => import('../views/STSView.vue')
+    },
+
+    {
+    path: '/programs/',
+    name: 'ProgramOverviewView',
+    component: () => import('../views/ProgramOverviewView.vue')
     }
   ]
 })
