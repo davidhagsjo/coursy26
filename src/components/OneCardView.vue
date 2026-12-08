@@ -31,12 +31,7 @@ export default {
 
 </script>
 
-
-<style scoped>
-
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-
-
+<style>
 .cardItem {
     padding: 15px;
     margin: 0 20px 20px 20px;
@@ -45,6 +40,11 @@ export default {
     height: 35rem;
     width: 100%;
 }
+</style>
+
+<style scoped>
+
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 .cardContent {
     display: grid;
@@ -93,6 +93,7 @@ header h2 {
 }
 
 header img {
+    display: block;
     width: 100%;
     opacity: 0.7;
 
