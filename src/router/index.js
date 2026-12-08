@@ -31,13 +31,13 @@ const router = createRouter({
     },
     {
       path: '/onecard/',
-      name: 'OneCardView',
-      component: () => import('../views/OneCardView.vue')
+      name: 'ProgramCardView',
+      component: () => import('../views/ProgramCardView.vue')
     },
     {
       path: '/chatwindow/',
-      name: 'ChatWindowView',
-      component: () => import('../views/ChatWindowView.vue')
+      name: 'LobbyView',
+      component: () => import('../views/LobbyView.vue')
     }
   ]
 })
