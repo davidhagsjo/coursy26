@@ -18,13 +18,12 @@ export default {
   nav {
     background-color: var(--theme-bg-color);
     width:100%;
-    height: 4em;
+    height: 2em;
     display: grid;
     grid-template-columns: repeat(auto-fit, 10em);
   }
 
   nav ::v-slotted(a) {
-    text-transform: uppercase;
     color: var(--theme-fg-color);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
