@@ -219,6 +219,11 @@ export default {
     width: 100%;
     perspective: 5000px;
     cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.flip-card:hover {
+  transform: scale(1.015);
 }
 
 .flip-card-inner {
