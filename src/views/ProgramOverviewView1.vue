@@ -32,7 +32,23 @@
 
         <div class="additional-links"><p class="call-to-action">Sök kursplan och litteraturlista <span>→</span></p><p class="call-to-action">Sök utbildningsplan och studieplan <span>→</span></p></div>
 
-<div>Här skriver vi korten</div>
+
+
+
+
+
+<div class = "program-kolumn">
+  <ProgramOverviewMall
+    v-for = "(item, kod) in allPrograms"
+    :key = "kod"
+    :program = "item"
+    />
+</div>
+
+
+
+
+
 
         <p class="last-updated">Senast uppdaterad: 9 september 2026</p>
       </main>
@@ -54,10 +70,18 @@
 </template>
 
 <script>
+
+import CardsData from '../../server/data/program_card_sv.json'
+import ProgramOverviewMall from '../components/ProgramOverviewMall.vue'
+
 export default {
-  name: "SearchView",
+  name: "ProgramListView",
+  components: { 
+    ProgramOverviewMall
+},
   data() {
     return {
+      allPrograms: CardsData,
       showMoreFilters: false,
       educationMenu: ["Kurser och program", "Ämnesområden", "Bostad och ekonomi", "Uppsala eller Visby?", "Studentliv", "Anmälan och antagning", "Utbildning för yrkesverksamma", "Forskarutbildning", "Kontakt"],
       mainMenu: ["Forskning", "Samverkan och innovation", "Om universitetet", "Kontakt och organisation"],
