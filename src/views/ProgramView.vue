@@ -1,5 +1,6 @@
+<!--Större delen av sidan har återskapats från UU.se med hjälp av ChatGPT AI. Undantaget är "flip-card" under main.-->
 <template>
-  <div class="sts-view">
+  <div class="program-view">
     <header>
       <div class="top-bar">
         <div class="container">
@@ -38,14 +39,23 @@
       </aside>
   
       <main>
-        <div class = "Card-Grid">
-        <Card
-            v-for="item in cards"
-            v-bind:key="item.id"
-            v-bind:card="item"
+        <div class="flip-card" v-on:click="flipCard" title="Klicka för att se information om kurser"> <!--Går även att skapa egen tooltip, men det är mer för utseendet-->
+          <div class="flip-card-inner" v-bind:style="rotation">
+            <div class="flip-card-front">
+              <Card
+                v-for="item in cards"
+                v-bind:key="item.id"
+                v-bind:card="item"
                 />
+            </div>
+            <div class="flip-card-back">
+              <div class="cardItem">
+                <p>Diagram placeholder</p>
+              </div>
+            </div>
+          </div>
         </div>
-
+        <!--Här börjar resten av sidan med information från respektive program, i det här fallet STS-programmet.-->
         <p class="intro">Hur förändrar ny teknik vårt samhälle? På STS kombinerar du ingenjörsvetenskap med kunskap om människor, miljö och samhällsutveckling för att förstå och utveckla framtidens tekniska system.</p>
   
         <div class="content-layout">
@@ -156,15 +166,41 @@ import cardsData from '../../server/data/program_card_sv.json'
 import Card from '../components/OneCardView.vue'
 
 export default {
-  name: "STSView",
+  name: "ProgramView",
   components: {
         Card
     },
     data: function () {
+      console.log(this.$route.params.id);
         return {
-            cards: cardsData
+            cards: [cardsData[this.$route.params.id]],
+            rotation: {
+                transform: "rotateY(0deg)",
+                transition: "transform 0.6s"},
+            isFlipped: false,
+            isFlipping: false
         }
     },
+
+    methods: {
+      flipCard: function (event) {
+        if (this.isFlipping) {
+          return;
+        }
+        this.isFlipping = true;
+        this.isFlipped = !this.isFlipped;
+
+        if (this.isFlipped) {
+          this.rotation.transform = "rotateY(180deg)";
+        } else {
+          this.rotation.transform = "rotateY(0deg)";
+        }
+      
+        setTimeout(() => {
+          this.isFlipping = false;
+        }, 600);
+      }
+    }
 }
 </script>
 
@@ -179,8 +215,49 @@ export default {
   font-display: swap;
 }
 
+.flip-card {
+    width: 100%;
+    perspective: 5000px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.flip-card:hover {
+  transform: scale(1.015);
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card-front,
+.flip-card-back {
+    width: 100%;
+    backface-visibility: hidden;
+}
+
+.flip-card-front {
+    position: relative;
+}
+
+.flip-card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    transform: rotateY(180deg);
+}
+
+
+
+
+
+
 /* Grundinställningar – typografiska värden och färger från det bifogade UU-designsystemet 8.0.1. */
-.sts-view {
+.program-view {
   --text: #4b4b4b;
   --muted: #575757;
   --line: #dfdfdf;
@@ -202,7 +279,7 @@ export default {
 }
 /* Universitetets grå sigill som en dekorativ bakgrund.
    Inbäddad SVG: inga nätverksanrop behövs. */
-.sts-view::before {
+.program-view::before {
   content: "";
   position: fixed;
   bottom: 0;
@@ -214,12 +291,12 @@ export default {
   z-index: -1;
 }
 @media (max-width: 991px) {
-  .sts-view::before {
+  .program-view::before {
     position: absolute;
     bottom: 0;
   }
 }
-.sts-view, .sts-view * { box-sizing: border-box; }
+.program-view, .program-view * { box-sizing: border-box; }
 h1, h2, h3 { line-height: 1.5; color: var(--text); font-weight: 500; }
 h1 { font-size: 2rem; margin: 0 0 .75rem; padding-bottom: .25rem; letter-spacing: .025rem; }
 h2 { font-size: 1.6rem; margin: 0 0 .5rem; }

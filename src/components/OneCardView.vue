@@ -6,7 +6,7 @@
         <img v-bind:src="card.url" v-bind:alt="card.name">
         <h1>{{card.name}}</h1>
         <h2>{{card.hp}} <br>
-            {{ card.tid }} 
+            {{ card.time }} 
         </h2>
     </header>
 
@@ -71,12 +71,7 @@ export default {
 
 </script>
 
-
-<style scoped>
-
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-
-
+<style>
 .cardItem {
     padding: 0rem;
     margin: 0 20px 20px 20px;
@@ -86,6 +81,11 @@ export default {
     border-radius: 10px;
     box-shadow: 5px 5px #00000026; 
 }
+</style>
+
+<style scoped>
+
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 .cardContent {
     display: grid;
@@ -183,6 +183,7 @@ header h2 {
 
 
 header img {
+    display: block;
     width: 100%;
     opacity: 0.7;
     display: block;
