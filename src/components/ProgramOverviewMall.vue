@@ -37,7 +37,7 @@
     border-radius: 10px 10px 10px 10px;
     display: grid;
     margin-top: 1rem;
-    box-shadow: 10px 10px #0000;
+    box-shadow: 5px 5px #70707036;
 
 }
 

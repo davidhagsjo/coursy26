@@ -38,8 +38,22 @@
         </ul>
       </aside>
   
+
+
       <main class="search-content">
         <h1>Kurser och program</h1>
+         <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
+         <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">Sök</button></form>
+        
+<div class = "program-kolumn">
+  <ProgramOverviewMall
+    v-for = "(item, kod) in allPrograms"
+    :key = "kod"
+    :program = "item"
+    />
+</div>
+
+
         <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
         <p class="call-to-action">Datum för anmälan <span>→</span></p>
         <section class="search">
@@ -56,15 +70,6 @@
 
 
 
-
-
-<div class = "program-kolumn">
-  <ProgramOverviewMall
-    v-for = "(item, kod) in allPrograms"
-    :key = "kod"
-    :program = "item"
-    />
-</div>
 
 
 
