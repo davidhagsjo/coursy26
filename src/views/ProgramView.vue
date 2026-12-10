@@ -47,7 +47,6 @@
         </div>
         <!--Här börjar resten av sidan med information från respektive program, i det här fallet STS-programmet.-->
         <p class="intro">Hur förändrar ny teknik vårt samhälle? På STS kombinerar du ingenjörsvetenskap med kunskap om människor, miljö och samhällsutveckling för att förstå och utveckla framtidens tekniska system.</p>
-        <DiagramView/>
         <div class="content-layout">
           <div class="program-content">
             <section class="program-section">
