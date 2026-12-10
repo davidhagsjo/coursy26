@@ -53,9 +53,6 @@
 
         <div class="additional-links"><p class="call-to-action">Sök kursplan och litteraturlista <span>→</span></p><p class="call-to-action">Sök utbildningsplan och studieplan <span>→</span></p></div>
 
-<<<<<<< HEAD
-      <div>Här skriver vi korten</div>
-=======
 
 
 
@@ -73,7 +70,6 @@
 
 
 
->>>>>>> 2e9df7e08eb540dadc02b0222985f56aa0fee22f
 
         <p class="last-updated">Senast uppdaterad: 9 september 2026</p>
       </main>
