@@ -1,4 +1,5 @@
 <template>
+
 <div class  = "cardItem">
 
     <header>
@@ -9,7 +10,6 @@
         </h2>
     </header>
 
-   
 <div class = "cardContent">
     <div class = "infoRow">
         <img v-bind:src = "icons.about_image" alt="Om programmet" class="icon">
@@ -50,8 +50,8 @@
         <p>{{card.behörighet}}</p>
     </div>
 </div>
-</template>
 
+</template>
 <script>
 
 import programCardIcons from '../../server/data/program_card_icons.json'
@@ -84,6 +84,7 @@ export default {
     width: 100%;
     height: 35rem;
     border-radius: 10px;
+    box-shadow: 5px 5px #00000026; 
 }
 
 .cardContent {
@@ -97,6 +98,7 @@ export default {
     text-align: left;
     font-family: 'Work Sans', sans-serif;
 }
+
 
 .infoRow {
     display: flex;
