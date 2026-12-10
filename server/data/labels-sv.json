@@ -12,15 +12,5 @@
 	"toChatWindow": "Till chatten",
 	"participateInPoll": "Delta i enkäten",
 	"toCards": "Till korten",
-<<<<<<< HEAD
-	"startChat": "Starta chatt",
-	"sendMessage": "Skicka meddelande",
-	"LobbyHeader": "Chatta med en expert",
-	"LobbySubHeader": "Ställ frågor om din utbildning och få svar från en expert.",
-	"NowChattingWith": "Chattar nu med",
-	"ChooseProgram": "Välj program",
-	"disconnect": "Koppla från"
-=======
 	"toProgramOverview": "Se alla program"
->>>>>>> 89982a4fad8635b4ce2b7c145f925ab32bef2147
 }
