@@ -5,7 +5,7 @@
         <img v-bind:src="card.url" v-bind:alt="card.name">
         <h1>{{card.name}}</h1>
         <h2>{{card.hp}} <br>
-            {{ card.tid }} 
+            {{ card.time }} 
         </h2>
     </header>
 
@@ -14,7 +14,7 @@
     <div class = "infoRow">
         <img v-bind:src = "icons.about_image" alt="Om programmet" class="icon">
         <div class = "infoText">
-        <h3 class="infoTitle">{{ card.about_titel }}</h3>
+        <h3 class="infoTitle">{{ card.about_title }}</h3>
         <p>{{card.about}}</p>
         </div>
     </div>
@@ -23,14 +23,14 @@
     <div class = "infoRow">
         <img v-bind:src = "icons.forYou_image" alt="För dig" class="icon">
         <div class = "infoText">
-        <h3 class="infoTitle">{{ card.forYou_titel }}</h3>
+        <h3 class="infoTitle">{{ card.forYou_title }}</h3>
         <p>{{ card.forYou }}</p>
         </div>
     </div>
     <div class = "infoRow">
          <img v-bind:src = "icons.international_image" alt="Internationella möjligheter" class="icon">
         <div class = "infoText">
-        <h3 class="infoTitle">{{ card.international_titel }}</h3>
+        <h3 class="infoTitle">{{ card.international_title }}</h3>
         <p>{{card.international}}</p>
         </div>
     </div>
@@ -38,16 +38,16 @@
     <div class = "infoRow">
         <img v-bind:src = "icons.career_image" alt="Karriärmöjligheter" class="icon">
         <div class = "infoText">
-        <h3 class="infoTitle">{{ card.career_titel }}</h3>
+        <h3 class="infoTitle">{{ card.career_title }}</h3>
         <p>{{card.career}}</p>
         </div>
     </div>
 
 
 </div>
-    <div class = "behörighet">
-        <h4> {{ card.behörighet_titel }}</h4>
-        <p>{{card.behörighet}}</p>
+    <div class = "requirements">
+        <h4> {{ card.requirements_title }}</h4>
+        <p>{{card.requirements}}</p>
     </div>
 </div>
 </template>
@@ -131,7 +131,7 @@ export default {
     margin: 0 0 0.2rem 0;
 }
 
-.behörighet {
+.requirements {
     display: flex;
     align-items: baseline;
     gap: 1rem;
@@ -139,7 +139,7 @@ export default {
     margin-top: 3rem;
 }
 
-.behörighet h4, p {
+.requirements h4, p {
     margin: 0;
 }
 

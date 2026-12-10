@@ -51,9 +51,15 @@ const router = createRouter({
     },
 
     {
-    path: '/programs/',
-    name: 'ProgramOverviewView',
-    component: () => import('../views/ProgramOverviewView.vue')
+      path: '/programs/',
+      name: 'ProgramOverviewView',
+      component: () => import('../views/ProgramOverviewView.vue')
+    },
+
+    {
+      path: '/searchview/',
+      name: 'SearchView',
+      component: () => import('../views/ProgramOverviewView1.vue')
     }
   ]
 })
