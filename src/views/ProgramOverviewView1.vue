@@ -1,20 +1,7 @@
 <!-- Statisk sökprototyp baserad på projektets ProgramView. -->
 <template>
   <div class="search-view">
-    <header>
-      <div class="top-bar">
-        <div class="container">
-          <span class="current-site">uu.se</span><span>Student</span><span>Medarbetare</span><span>Alumn</span>
-        </div>
-      </div>
-      <div class="header-inner container">
-        <div class="brand">
-          <span class="brand-symbol" aria-hidden="true">UU</span>
-          <div><strong>UPPSALA<br>UNIVERSITET</strong><small>Studieprototyp</small></div>
-        </div>
-        <div class="header-options"><span>⌕ Sök</span><span>◉ English</span><span>☰ Meny</span></div>
-      </div>
-    </header>
+    
   
     <div class="container breadcrumbs">Uppsala universitet / Utbildning / Kurser och program</div>
   
