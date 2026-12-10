@@ -53,7 +53,27 @@
 
         <div class="additional-links"><p class="call-to-action">Sök kursplan och litteraturlista <span>→</span></p><p class="call-to-action">Sök utbildningsplan och studieplan <span>→</span></p></div>
 
+<<<<<<< HEAD
       <div>Här skriver vi korten</div>
+=======
+
+
+
+
+
+<div class = "program-kolumn">
+  <ProgramOverviewMall
+    v-for = "(item, kod) in allPrograms"
+    :key = "kod"
+    :program = "item"
+    />
+</div>
+
+
+
+
+
+>>>>>>> 2e9df7e08eb540dadc02b0222985f56aa0fee22f
 
         <p class="last-updated">Senast uppdaterad: 9 september 2026</p>
       </main>
@@ -73,10 +93,18 @@
 </template>
 
 <script>
+
+import CardsData from '../../server/data/program_card_sv.json'
+import ProgramOverviewMall from '../components/ProgramOverviewMall.vue'
+
 export default {
-  name: "SearchView",
+  name: "ProgramListView",
+  components: { 
+    ProgramOverviewMall
+},
   data() {
     return {
+      allPrograms: CardsData,
       showMoreFilters: false,
 
       filters: ["Kurs eller program", "Termin", "Campus eller distans", "Nivå"],
