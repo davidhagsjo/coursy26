@@ -29,7 +29,11 @@
             <template v-if="showMoreFilters"><button type="button" class="filter-button" v-for="filter in extraFilters" :key="filter">{{ filter }}<span class="arrow"></span></button></template>
           </div>
         </section>
+
         <div class="additional-links"><p class="call-to-action">Sök kursplan och litteraturlista <span>→</span></p><p class="call-to-action">Sök utbildningsplan och studieplan <span>→</span></p></div>
+
+<div>Här skriver vi korten</div>
+
         <p class="last-updated">Senast uppdaterad: 9 september 2026</p>
       </main>
     </div>
