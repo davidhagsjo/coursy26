@@ -1,4 +1,5 @@
 let onlineExperts = {};
+let queues = {};
 
 function sockets(io, socket, data, staticData) {
   
@@ -10,39 +11,93 @@ function sockets(io, socket, data, staticData) {
     data.createPoll(d.pollId, d.lang)
     socket.emit('pollData', data.getPoll(d.pollId));
     onlineExperts[d.pollId] = socket.id;
+    queues[d.pollId] = [];
     io.emit('onlineExpertsUpdate', onlineExperts);
   });
 
-  socket.on('joinPoll', function(pollId) {
-    socket.join(pollId);
-    socket.emit('questionUpdate', data.activateQuestion(pollId))
-    socket.emit('submittedAnswersUpdate', data.getSubmittedAnswers(pollId));
+  socket.on('requestChat', function(d) {
+    const roomId = d.expertID + "_" + socket.id;
+    socket.join(roomId);
+
+    if (!queues[d.expertID]) queues[d.expertID] = [];
+    queues[d.expertID].push({
+      roomId: roomId,
+      visitorName: d.visitorName,
+      visitorSocketId: socket.id
+    });
+    updateQueue(io, d.expertID);
   });
 
-  socket.on('participateInPoll', function(d) {
-    data.participateInPoll(d.pollId, d.name);
-    io.to(d.pollId).emit('participantsUpdate', data.getParticipants(d.pollId));
+  socket.on('joinPrivateRoom', function(roomId) {
+    socket.join(roomId);
   });
 
   socket.on('sendChatMessage', function(d) {
-    io.to(d.roomId).emit('chatMessage', {
-      sender: d.sender,
-      message: d.message
-    });
+    io.to(d.roomId).emit('chatMessage',d);
+  });
+
+  socket.on('closeChat', function(d) {
+    if (!queues[d.expertID]) return;
+    queues[d.expertID] = queues[d.expertID].filter(v => v.roomId !== d.roomId);
+    io.to(d.roomId).emit('chatEnded');
+    updateQueue(io, d.expertID);
   });
 
   socket.on('getExpertStatus', function() {
-    socket.emit('onlineExpertsUpdate', onlineExperts);
+  socket.emit('onlineExpertsUpdate', onlineExperts);
   });
 
   socket.on('expertOffline', function() {
-    for (let expertID in onlineExperts) {
-      if (onlineExperts[expertID] === socket.id) {
-        delete onlineExperts[expertID];
+    for (let id in onlineExperts) {
+      if (onlineExperts[id] === socket.id) {
+        if (queues[id]) {
+          queues[id].forEach(visitor => {
+            io.to(visitor.visitorSocketId).emit('chatEnded');
+          });
+        }
+        delete onlineExperts[id];
+        delete queues[id];
         io.emit('onlineExpertsUpdate', onlineExperts);
       }
     }
   });
+
+  socket.on('disconnect', function() {
+    for (let id in onlineExperts) {
+      if (onlineExperts[id] === socket.id) {
+        if (queues[id]) {
+          queues[id].forEach(visitor => {
+            io.to(visitor.visitorSocketId).emit('chatEnded');
+          });
+        }
+        delete onlineExperts[id];
+        delete queues[id];
+        io.emit('onlineExpertsUpdate', onlineExperts);
+        return;
+      }
+    }
+    for (let expertID in queues) {
+      const beforeLength = queues[expertID].length;
+      queues[expertID] = queues[expertID].filter(visitor => visitor.visitorSocketId !== socket.id);
+      if (queues[expertID].length !== beforeLength) {
+        updateQueue(io, expertID);
+      }
+    }
+  });
+}
+
+function updateQueue(io, expertID) {
+  const list = queues[expertID] || [];
+  list.forEach((visitor, index) => {
+    io.to(visitor.visitorSocketId).emit('chatStatus', {
+      status: index < 2 ? 'active' : 'queued',
+      roomId: visitor.roomId,
+      position: index - 1
+    });
+  });
+  if (onlineExperts[expertID]) {
+    io.to(onlineExperts[expertID]).emit('expertRoomsUpdate', list);
+  }
 }
 
 export { sockets };

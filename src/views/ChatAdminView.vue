@@ -54,16 +54,29 @@
       <button v-on:click="expertOffline">
         {{ uiLabels.disconnect }}
       </button>
-    
-    <div>
-      <h3>Chattmeddelanden</h3>
-      <div v-for="(msg, index) in messages" v-bind:key="index">
+      <p><strong>I kö just nu:</strong> {{ waitingQueue.length }} st</p>
+    <div v-if="activeRooms.length > 0" style="margin: 1rem 0">
+      <button
+        v-for="room in activeRooms" v-bind:key="room.roomId" v-on:click="selectedRoomId = room.roomId">
+        Chatt med {{ room.visitorName }}
+      </button>
+    </div>
+
+    <div v-if="selectedRoomId">
+      <h3>Chattar med {{ activeRooms.find(r => r.roomId === selectedRoomId)?.visitorName }}
+        <button v-on:click="closeChat(selectedRoomId)">Stäng chatt</button>
+      </h3>
+      <div v-for="(msg, index) in messagesByRoom[selectedRoomId]" v-bind:key="index">
         <strong>{{ msg.sender }}:</strong> {{ msg.message }}
       </div>
       <input type="text" v-model="newMessage" v-on:keyup.enter="sendMessage" placeholder="Skriv ett meddelande">
       <button v-on:click="sendMessage">
         {{ uiLabels.sendMessage }}
       </button>
+    </div>
+
+    <div v-else>
+      <p>Inga aktiva chattar just nu. Väntar på studenter...</p>
     </div>
   </div>
 </div>
@@ -91,13 +104,40 @@ export default {
       experts: expertsData,
       expertName: "",
       studyYear: "",
-      expertSignature: ""
+      expertSignature: "",
+      activeRooms: [],
+      waitingQueue: [],
+      selectedRoomId: "",
+      messagesByRoom: {},
+      newMessage: "",
+
+
     }
   },
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
-    socket.on("chatMessage", msg => {this.messages.push(msg);});
+
+    socket.on("expertRoomsUpdate", list => {
+      this.activeRooms = list.slice(0,2);
+      this.waitingQueue = list.slice(2);
+      this.activeRooms.forEach(room => {
+        socket.emit("joinPrivateRoom", room.roomId);
+        if (!this.messagesByRoom[room.roomId]) {
+          this.messagesByRoom[room.roomId] = [];
+        }
+      });
+      if (!this.activeRooms.some(r => r.roomId === this.selectedRoomId)) {
+        this.selectedRoomId = this.activeRooms.length > 0 ? this.activeRooms[0].roomId : "";
+      }
+    });
+
+    socket.on("chatMessage", msg => {
+      if (!this.messagesByRoom[msg.roomId]) {
+        this.messagesByRoom[msg.roomId] = [];
+      }
+      this.messagesByRoom[msg.roomId].push(msg);
+    });
   },
   methods: {
     createPoll: function () {
@@ -123,11 +163,19 @@ export default {
         return; // Don't send empty messages
       }
       socket.emit("sendChatMessage", {
-        roomId: this.pollId,
+        roomId: this.selectedRoomId,
         sender: this.expertSignature,
         message: this.newMessage
       });
       this.newMessage = "";
+    },
+
+    closeChat: function(roomId) {
+      socket.emit("closeChat", {
+        expertID: this.pollId,
+        roomId: roomId
+      });
+      delete this.messagesByRoom[roomId];
     },
 
     selectExpert: function(expert) {
@@ -138,6 +186,10 @@ export default {
     expertOffline: function() {
       socket.emit('expertOffline', this.pollId);
       this.activeChat = false;
+      this.activeRooms = [];
+      this.waitingQueue = [];
+      this.selectedRoomId = "";
+      this.messagesByRoom = {}; 
     },
 
     checkPassword: function() {

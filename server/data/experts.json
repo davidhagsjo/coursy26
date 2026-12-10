@@ -1,5 +1,13 @@
 [
     {"id": "STS", "name": "System i teknik och samhälle" },
     {"id": "ES", "name": "Energisystem"},
-    {"id": "SYV", "name" : "Studievägledare"}
+    {"id": "SYV", "name" : "Studievägledare"},
+    {"id": "E", "name": "Elektroteknik"},
+    {"id": "F", "name": "Teknisk fysik"},
+    {"id": "X", "name": "Molekylär bioteknik"},
+    {"id": "K", "name": "Kemiteknik"},
+    {"id": "W", "name": "Miljö- och vattenteknik"},
+    {"id": "TM", "name": "Teknisk matematik"},
+    {"id": "I", "name": "Industriell ekonomi"},
+    {"id": "IT", "name": "Informationsteknologi"}
 ]

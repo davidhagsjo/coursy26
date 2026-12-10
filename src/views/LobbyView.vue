@@ -26,7 +26,13 @@
         {{ uiLabels.participateInPoll }}
       </button>
     </div>
+
     <div v-if="joined">
+      <div v-if="chatState === 'queued'">
+        <h2>Du står i kö till {{ pollId }}</h2>
+        <p>din köplats: <strong>{{ queuePosition }}</strong>. Chatten öppnas automatiskt när det är din tur!</p>
+      </div>
+      <div v-else-if="chatState === 'active'">
       <h2>Chatt med {{ this.pollId }}</h2>
       <div v-for="(msg, index) in messages" v-bind:key="index">
         <strong>{{ msg.sender }}:</strong> {{ msg.message }}
@@ -35,6 +41,11 @@
       <button v-on:click="sendMessage">
         {{ uiLabels.sendMessage }}
       </button>
+      </div>
+      <div v-else-if="chatState === 'ended'">
+        <h2>Chatten har avslutats av {{ pollId }}.</h2>
+        <p>Tack för att du chattade med oss!</p>
+      </div>
   </div>
   </div> 
 
@@ -58,7 +69,10 @@ export default {
       messages: [],
       newMessage: "",
       dropdownOpen: false,
-      experts: expertsData.map (expert => ({ ...expert, online: false }))
+      experts: expertsData.map (expert => ({ ...expert, online: false })),
+      roomId: "",
+      chatState: "",
+      queuePosition: 0,
     }
   },
   created: function () {
@@ -72,6 +86,14 @@ export default {
       })
     })
     socket.emit("getExpertStatus");
+    socket.on("chatStatus", statusObj => {
+      this.roomId = statusObj.roomId;
+      this.chatState = statusObj.status;
+      this.queuePosition = statusObj.position || 0;
+    });
+    socket.on("chatEnded", () => {
+      this.chatState = "ended";
+    })
   },
   methods: {
     participateInPoll: function () {
@@ -79,8 +101,10 @@ export default {
         alert("Ange namn och välj programkod");
         return;
       }
-      socket.emit("joinPoll", this.pollId);
-      socket.emit( "participateInPoll", {pollId: this.pollId, name: this.userName} )
+      socket.emit("requestChat", {
+        expertID: this.pollId,
+        visitorName: this.userName
+      });
       this.joined = true;
     },
     sendMessage: function() {
@@ -88,7 +112,7 @@ export default {
         return; // Don't send empty messages
       }
       socket.emit("sendChatMessage", {
-        roomId: this.pollId,
+        roomId: this.roomId,
         sender: this.userName,
         message: this.newMessage
       });
