@@ -59,7 +59,7 @@ function switchLanguage() {
 }
 </script>
 
-<style>
+<style scoped>
   header {
     background-color: white;
     width: 100%;
