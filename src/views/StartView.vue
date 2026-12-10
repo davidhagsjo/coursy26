@@ -1,32 +1,4 @@
 <template>
-  
-  <ResponsiveNav v-bind:hideNav="hideNav">
-    <button v-on:click="switchLanguage">
-      {{ uiLabels.changeLanguage }}
-    </button>
-    <router-link to="/adminChat/">
-      {{ uiLabels.adminView }}
-    </router-link>
-
-    <router-link to="/programcard/">
-      {{ uiLabels.toCards }}
-      </router-link>
-
-    <router-link to ="/lobby/">
-      {{ uiLabels.toChatWindow }}
-    </router-link>
-
-    <router-link to = "/programs/">
-      {{ uiLabels.toProgramOverview }}
-    </router-link>
-  </ResponsiveNav>
-
-  <header class="uu-header">
-  <router-link to="/" class="logo">
-    <img src="/img/uu_logo.jpg" alt="UU" />
-  </router-link>
-  </header>
-
   <section class="grid-section">
     <div class="grid-container">
 
@@ -67,78 +39,33 @@
 </template>
 
 <script>
-import ResponsiveNav from '@/components/ResponsiveNav.vue';
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
 
 export default {
   name: 'StartView',
-  components: {
-    ResponsiveNav
-  },
   data: function () {
     return {
       uiLabels: {},
-      newPollId: "",
       lang: localStorage.getItem( "lang") || "en",
-      hideNav: true
     }
   },
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.emit( "getUILabels", this.lang );
+
+    this.onLanguageChanged = (event) => {
+      this.lang = event.detail;
+      socket.emit("getUILabels", this.lang);
+    };
+    window.addEventListener("language-changed", this.onLanguageChanged);
   },
-  methods: {
-    switchLanguage: function() {
-      if (this.lang === "en") {
-        this.lang = "sv"
-      }
-      else {
-        this.lang = "en"
-      }
-      localStorage.setItem( "lang", this.lang );
-      socket.emit( "getUILabels", this.lang );
-    },
-    toggleNav: function () {
-      this.hideNav = ! this.hideNav;
-    }
+  beforeUnmount: function () {
+    window.removeEventListener("language-changed", this.onLanguageChanged);
+  },
   }
-}
 </script>
 <style scoped>
-  header {
-    background-color: white;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 2em auto;
-  }
-
-  header.uu-header {
-  padding: 0 0 0 2.5rem; 
-}
-  .logo {
-    letter-spacing: 0.25em;
-    font-size: 4rem;
-    color: white;
-  }
-  .logo img {
-    height:6rem;
-    vertical-align: bottom;
-    margin-right: 0.5rem; 
-  }
-  .hamburger {
-    color:white;
-    width:1em;
-    display: flex;
-    align-items: center;
-    justify-content: left;
-    padding:0.5rem;
-    top:0;
-    left:0;
-    height: 2rem;
-    cursor: pointer;
-    font-size: 1.5rem;
-  }
 
   .grid-section {
   background-color: #f3f3f3;
@@ -195,23 +122,5 @@ export default {
   background-color: #990000;
   border-color: #990000;
   color: #ffffff;
-}
-
-@media screen and (max-width:50em) {
-  .logo {
-    font-size: 5vw;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .hamburger::before {
-    content: "☰";
-  }
-  .close::before {
-    content: "✕";
-  }
-  .hide {
-    left:-12em;
-  }
 }
 </style>
