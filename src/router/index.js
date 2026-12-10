@@ -38,6 +38,11 @@ const router = createRouter({
       path: '/chatwindow/',
       name: 'LobbyView',
       component: () => import('../views/LobbyView.vue')
+    },
+    {
+      path: '/diagram/:id',
+      name: 'BarDiagram',
+      component: () => import('../views/DiagramView.vue')
     }
   ]
 })
