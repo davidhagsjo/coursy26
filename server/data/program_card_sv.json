@@ -1,12 +1,199 @@
-[
-    {
-        "id" : "TST2Y",
+{
+    "TEL2Y": {
+        "name" : "Civilingenjörsprogrammet i elektroteknik",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+
+    "TST2Y": {
         "name" : "Civilingenjörsprogrammet i system i teknik och samhälle",
-        "hp" : 300,
-        "url" : "/img/bildSTS.jpg",
-        "about" : "Här skriver vi kort vad programmet handlar om",
-        "career" : "Här skriver vi kort om vilka yrken man kan arbeta med efter programmet",
-        "international" : "Här skriver vi kort om möjligheter till utlandsstudier",
-        "forYou" : "Här skriver vi kort om vilka som kan passa för programmet"
+        "hp" : "300 hp",
+        "time" : "5 år heltidsstudier",
+        "start" : "Start: höstterminen",
+        "url" : "/img/bildSTS.png",
+        "about" : "Humaniora/ samhällsvetenskap, gedigen ingenjörsvetenskap, teknisk profiliering inom informationsteknologi och energisystem",
+        "career" : "Konsult, smhällsbyggnad, projektledare, egenföretagare",
+        "international" : "Över 50% av programmets studenter utnyttjar möjligheten till utlandsstudier.",
+        "forYou" : "Vill du vara med och påverka den snabba teknologiska utvecklingen i en positiv riktning för hela samhället?  Då är detta program för dig!",
+        "chat" : "Vill du chatta med en student från programmet? Klicka på chatta-knappen",
+        "behörighet" : "Ma 4, Fy 2, Ke 1",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+
+    "TES2Y": {
+        "name" : "Civilingenjörsprogrammet i energisystem",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+
+    "TIE2Y": {
+        "name" : "Civilingenjörsprogrammet i industriell ekonomi",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+    "TIT2Y": {
+        "name" : "Civilingenjörsprogrammet i informationsteknologi",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+
+    "TKT2Y": {
+        "name" : "Civilingenjörsprogrammet i kemiteknik",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+
+    "TMB2Y": {
+        "name" : "Civilingenjörsprogrammet i molekylär bioteknik",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+    
+    "TMV2Y": {
+        "name" : "Civilingenjörsprogrammet i miljö- och vattenteknik",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+    "TTF2Y": {
+        "name" : "Civilingenjörsprogrammet i teknisk fysik",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+    "TTM2Y": {
+        "name" : "Civilingenjörsprogrammet i teknisk fysik med materialvetenskap",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig"
+    },
+
+    "TMA2Y": {
+        "name" : "Civilingenjörsprogrammet i teknisk matematik",
+        "hp" : "",
+        "time" : "",
+        "start" : "",
+        "url" : "",
+        "about" : "",
+        "career" : "",
+        "international" : "",
+        "forYou" : "",
+        "chat" : "",
+
+        "about_titel" : "Om programmet",
+        "career_titel" : "Karriärsmöjligheter",
+        "international_titel" : "Internationella möjligheter",
+        "forYou_titel" : "För dig",
+        "behörighet_titel" : "Behörighet:"
     }
-]
+
+}

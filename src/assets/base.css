@@ -1,7 +1,8 @@
 :root {
   --foreground-color: red;
   --background-color: green;
-  --theme-bg-color: #9022ef;
+  --theme-bg-color: rgb(75, 73, 73)
+  ;
   --theme-fg-color: #f2f2f2;
 }
 body {

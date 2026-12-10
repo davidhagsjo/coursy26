@@ -1,8 +1,9 @@
 {
-	"sales-pitch": "Svar. Helt. Enkelt.",
+	"sales-pitch": "Studera vid Uppsala Universitet",
 	"subHeading": "Ett enkelt enkätverktyg",
 	"invite": "Bjud in deltagare med den här länken:",
 	"adminView": "Admin Chatt",
+	"adminViewDescription": "Detta är adminvyn där du kan hantera chatten.",
 	"participatePoll": "Starta chatt",
 	"ChatWithStudent": "Chatta med en student!",
 	"FindYourEducation": "Hitta rätt utbildning",
@@ -17,5 +18,7 @@
 	"LobbySubHeader": "Ställ frågor om din utbildning och få svar från en expert.",
 	"NowChattingWith": "Chattar nu med",
 	"ChooseProgram": "Välj program",
-	"disconnect": "Koppla från"
+	"disconnect": "Koppla från",
+	"toProgramOverview": "Se alla program",
+	"ProgramOverviewDescription": "Bläddra bland våra program och hitta rätt inriktning för dina studier."
 }

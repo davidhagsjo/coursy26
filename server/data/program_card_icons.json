@@ -1,0 +1,8 @@
+{
+     "program_card_icons": {
+        "about_image": "/img/Card_icons/magglass.png",
+        "career_image": "/img/Card_icons/job.png",
+        "international_image": "/img/Card_icons/world.png",
+        "forYou_image": "/img/Card_icons/megaphone.png"
+    }
+}

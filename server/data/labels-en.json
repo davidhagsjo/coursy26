@@ -1,8 +1,9 @@
 {
-	"sales-pitch": "Simply. Great. Polling.",
+	"sales-pitch": "Study at Uppsala University",
 	"subHeading": "A simple polling tool",
 	"invite": "Invite participants with this link:",
 	"adminView": "Admin Chat",
+	"adminViewDescription": "This is the admin view where you can manage the chat.",
 	"participatePoll": "Start chat",
 	"ChatWithStudent": "Chat with a student!",
 	"FindYourEducation": "Find your education",
@@ -17,5 +18,7 @@
 	"LobbySubHeader": "Ask questions about your education and get answers from an expert.",
 	"NowChattingWith": "Now chatting with",
 	"ChooseProgram": "Choose program",
-	"disconnect": "Disconnect"
+	"disconnect": "Disconnect",
+	"toProgramOverview": "See all programs",
+	"ProgramOverviewDescription": "Browse our programs and find the right direction for your studies."
 }
