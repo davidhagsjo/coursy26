@@ -2717,7 +2717,8 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -3694,7 +3695,8 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 1
+                        "period": 1,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -4551,7 +4553,8 @@
                 "semester-period": [
                     {
                         "semester": 7,
-                        "period": 1
+                        "period": 1,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -9004,7 +9007,8 @@
                 "semester-period": [
                     {
                         "semester": 9,
-                        "period": 1
+                        "period": 1,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -9108,7 +9112,8 @@
                 "semester-period": [
                     {
                         "semester": 7,
-                        "period": 2
+                        "period": 2,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -11490,7 +11495,8 @@
                 "semester-period": [
                     {
                         "semester": 7,
-                        "period": 2
+                        "period": 2,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -11898,7 +11904,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -17001,7 +17008,8 @@
                 "semester-period": [
                     {
                         "semester": 7,
-                        "period": 2
+                        "period": 2,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
@@ -18876,7 +18884,8 @@
                 "semester-period": [
                     {
                         "semester": 6,
-                        "period": 3
+                        "period": 3,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
@@ -19269,7 +19278,8 @@
                 "semester-period": [
                     {
                         "semester": 8,
-                        "period": 3
+                        "period": 3,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
@@ -19953,11 +19963,13 @@
                 "semester-period": [
                     {
                         "semester": 7,
-                        "period": 1
+                        "period": 1,
+                        "profile": "Energisystem"
                     },
                     {
                         "semester": 7,
-                        "period": 2
+                        "period": 2,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
@@ -45034,11 +45046,13 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 1
+                        "period": 1,
+                        "profile": "Energisystem"
                     },
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
@@ -45083,7 +45097,8 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "IT-system"
                     }
                 ],
                 "mandatory": false
@@ -45102,7 +45117,8 @@
                 "semester-period": [
                     {
                         "semester": 5,
-                        "period": 2
+                        "period": 2,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
@@ -45402,7 +45418,8 @@
                 "semester-period": [
                     {
                         "semester": 9,
-                        "period": 1
+                        "period": 1,
+                        "profile": "Energisystem"
                     }
                 ],
                 "mandatory": false
