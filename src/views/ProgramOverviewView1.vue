@@ -53,7 +53,21 @@
 
         <div class="additional-links"><p class="call-to-action">Sök kursplan och litteraturlista <span>→</span></p><p class="call-to-action">Sök utbildningsplan och studieplan <span>→</span></p></div>
 
-<div>Här skriver vi korten</div>
+
+
+
+
+
+<div class = "program-kolumn">
+  <ProgramOverviewMall
+    v-for = "(item, kod) in allPrograms"
+    :key = "kod"
+    :program = "item"
+    />
+</div>
+
+
+
 
         <p class="last-updated">Senast uppdaterad: 9 september 2026</p>
       </main>
