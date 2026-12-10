@@ -138,6 +138,14 @@ export default {
       }
       this.messagesByRoom[msg.roomId].push(msg);
     });
+    this.onLanguageChanged = (event) => {
+      this.lang = event.detail;
+      socket.emit("getUILabels", this.lang);
+    };
+    window.addEventListener("language-changed", this.onLanguageChanged);
+  },
+  beforeUnmount: function () {
+    window.removeEventListener("language-changed", this.onLanguageChanged);
   },
   methods: {
     createPoll: function () {
