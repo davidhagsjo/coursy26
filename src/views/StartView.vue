@@ -23,15 +23,28 @@
 
     <router-link to ="/lobby/">
       {{ uiLabels.toChatWindow }}
-    </router-link>>
+    </router-link>
+
+    <router-link to = "/programs/">
+      {{ uiLabels.toProgramOverview }}
+    </router-link>
 
     <a href="">FAQ</a>
   </ResponsiveNav>
   <h1>{{ uiLabels["sales-pitch"] }}</h1>
   <h2>{{ uiLabels.subHeading }}</h2>
-  <router-link v-bind:to="'/lobby/'">
+  <label>
+    {{ uiLabels.ChatWithStudent }}
+    <input type="text" v-model="newPollId" placeholder="Name">
+  </label>
+  <router-link v-bind:to="'/lobby/' + newPollId">
     {{ uiLabels.participatePoll }}
   </router-link>
+
+
+
+
+
 </template>
 
 <script>

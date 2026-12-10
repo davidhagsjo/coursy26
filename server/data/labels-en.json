@@ -12,6 +12,7 @@
 	"toChatWindow": "To Chat Window",
 	"participateInPoll": "Participate in poll",
 	"toCards": "To cards",
+<<<<<<< HEAD
 	"startChat": "Start chat",
 	"sendMessage": "Send message",
 	"LobbyHeader": "Chat with an expert",
@@ -19,4 +20,7 @@
 	"NowChattingWith": "Now chatting with",
 	"ChooseProgram": "Choose program",
 	"disconnect": "Disconnect"
+=======
+	"toProgramOverview" : "See all programs"
+>>>>>>> 89982a4fad8635b4ce2b7c145f925ab32bef2147
 }
