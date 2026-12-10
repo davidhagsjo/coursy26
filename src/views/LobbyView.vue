@@ -101,6 +101,11 @@ export default {
         alert("Ange namn och välj programkod");
         return;
       }
+      const selectedExpert = this.experts.find(expert => expert.id === this.pollId);
+      if (!selectedExpert || !selectedExpert.online) {
+        alert("Den valda experten är inte online, välj en som är online (grön prick)!");
+        return;
+      }
       socket.emit("requestChat", {
         expertID: this.pollId,
         visitorName: this.userName
