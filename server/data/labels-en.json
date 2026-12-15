@@ -20,5 +20,8 @@
 	"ChooseProgram": "Choose program",
 	"disconnect": "Disconnect",
 	"toProgramOverview": "See all programs",
-	"ProgramOverviewDescription": "Browse our programs and find the right direction for your studies."
+	"ProgramOverviewDescription": "Browse our programs and find the right direction for your studies.",
+	"coursesPrograms": "Courses and programs",
+	"findYourEducation": "Find your education! Search among our courses and programs.",
+	"search": "Search"
 }
