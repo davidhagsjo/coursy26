@@ -54,7 +54,7 @@ const router = createRouter({
     {
       path: '/diagram/:id',
       name: 'DiagramView',
-      component: () => import('../views/DiagramView.vue')
+      component: () => import('../components/DiagramView.vue')
     }
 
   ]

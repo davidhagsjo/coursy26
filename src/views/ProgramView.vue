@@ -37,7 +37,7 @@
             </div>
             <div class="flip-card-back">
               <div class="cardItem">
-                <DiagramView v-on:click.stop/>
+                <DiagramView v-bind:programID="$route.params.id" v-on:click.stop/>
                 <button v-on:click.stop="flipCard" class="flip-button">
                 Visa programinformation
                 </button> 
@@ -155,7 +155,7 @@ import cardsDataSv from '../../server/data/program_card_sv.json'
 import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
 import BarDiagram from '../components/BarDiagram.vue'
-import DiagramView from './DiagramView.vue'
+import DiagramView from '../components/DiagramView.vue'
 import { uiLabels, lang } from '@/language.js';
 
 export default {
