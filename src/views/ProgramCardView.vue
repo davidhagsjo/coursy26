@@ -19,25 +19,25 @@ import { lang } from '@/language.js';
 
 export default {
     name: 'ProgramCardView',
+
     components: {
         Card
     },
+
     data: function () {
         return {
             lang,
         }
     },
+
     computed: {
-    cards() {
-        const cardsData = this.lang === "sv"
-            ? cardsDataSv
-            : cardsDataEn;
-
-        return [cardsData[this.$route.params.id]];
-    }
-},
+        cards() {
+            return this.lang === "sv"
+                ? cardsDataSv
+                : cardsDataEn;
+        }
+    },
 }
-
 </script>
 
 <style scoped>

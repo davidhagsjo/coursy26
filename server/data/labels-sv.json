@@ -21,5 +21,9 @@
 	"disconnect": "Koppla från",
 	"toProgramOverview": "Se alla program",
 	"ProgramOverviewDescription": "Bläddra bland våra program och hitta rätt inriktning för dina studier.",
-	"subjects": "Ämnesfördelning"
+	"subjects": "Ämnesfördelning",
+	"yourName": "Ditt namn:",
+	"coursesPrograms": "Kurser och program",
+	"findYourEducation": "Hitta din utbildning! Sök bland våra kurser och program.",
+	"search": "Sök"
 }

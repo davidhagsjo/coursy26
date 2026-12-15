@@ -21,5 +21,9 @@
 	"disconnect": "Disconnect",
 	"toProgramOverview": "See all programs",
 	"ProgramOverviewDescription": "Browse our programs and find the right direction for your studies.",
-	"subjects": "Distribution of subjects"
+	"subjects": "Distribution of subjects",
+	"yourName": "Your name:",
+	"coursesPrograms": "Courses and programs",
+	"findYourEducation": "Find your education! Search among our courses and programs.",
+	"search": "Search"
 }
