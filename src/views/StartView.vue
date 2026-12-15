@@ -100,6 +100,11 @@ export default {
   transition: 0.4s;
 }
 
+.start-card-body {
+  padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+  flex: 1;
+}
+
 .arrow-btn {
   margin: 0 1.5rem 1.5rem 0;
   align-self: flex-end;
@@ -122,5 +127,19 @@ export default {
   background-color: #990000;
   border-color: #990000;
   color: #ffffff;
+}
+
+@media screen and (max-width: 50em) {
+  .grid-section {
+    padding: 2rem 1rem; 
+  }
+
+  .start-grid {
+    grid-template-columns: 1fr; 
+  }
+
+  .uu-card img {
+    height: auto;
+  }
 }
 </style>

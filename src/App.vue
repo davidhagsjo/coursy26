@@ -1,53 +1,88 @@
 <template>
-  <ResponsiveNav v-bind:hideNav="hideNav">
+  <div class="nav-spacer">
+    <ResponsiveNav v-bind:hideNav="hideNav" @click="hideNav = true">
 
-    <router-link to="/programcard/">
-      {{ uiLabels.toCards }}
+      <router-link to="/programcard/">
+        {{ uiLabels.toCards }}
+        </router-link>
+
+     <router-link to ="/lobby/">
+       {{ uiLabels.toChatWindow }}
+     </router-link>
+
+      <router-link to = "/programs/">
+       {{ uiLabels.toProgramOverview }}
       </router-link>
 
-    <router-link to ="/lobby/">
-      {{ uiLabels.toChatWindow }}
-    </router-link>
-
-    <router-link to = "/programs/">
-      {{ uiLabels.toProgramOverview }}
-    </router-link>
-
-    <router-link to="/adminChat/">
-      {{ uiLabels.adminView }}
-    </router-link>
-  </ResponsiveNav>
+      <router-link to="/adminChat/">
+       {{ uiLabels.adminView }}
+      </router-link>
+    </ResponsiveNav>
+  </div>
 
   <header class="uu-header">
-  <router-link to="/" class="logo">
+  <router-link to="/" class="logo" @click="hideNav = true">
     <img src="/img/uu_logo.jpg" alt="UU" />
   </router-link>
 
-  <button v-on:click="switchLanguage" class="languageButton">
-      {{ uiLabels.changeLanguage }}
+  <div class="header-action">
+    <button v-on:click="switchLanguage" class="languageButton">
+        <img src="/img/globe.svg" :alt="uiLabels.changeLanguage" :title="uiLabels.ChangeLanguage" class="globe-icon"/>
     </button>
+
+    <button class="menuButton" @click="hideNav = !hideNav">
+    ☰ 
+    </button>
+  </div>
+
+
   </header>
 
   <RouterView />
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
 import { RouterView, RouterLink } from 'vue-router'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
 import io from 'socket.io-client'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 
 const socket = io('localhost:3000')
 
 const uiLabels = ref({})
 const lang = ref(localStorage.getItem('lang') || 'en')
 const hideNav = ref(true)
+const desktopMediaQuery = window.matchMedia('(min-width: 50em)')
+
+watch(hideNav, (isHidden) => {
+  if (!isHidden) {
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+  } else {
+    document.body.style.overflow = ''
+    document.documentElement.style.overflow = ''
+  }
+})
+
+function handleScreenChange(e) {
+  if (e.matches) {
+    hideNav.value = true 
+  }
+}
 
 onMounted(() => {
   socket.on('uiLabels', (labels) => {
     uiLabels.value = labels
   })
   socket.emit('getUILabels', lang.value)
+
+  desktopMediaQuery.addEventListener('change', handleScreenChange)
+})
+
+onBeforeUnmount(() => {
+  desktopMediaQuery.removeEventListener('change', handleScreenChange)
+document.body.style.overflow = ''
+document.documentElement.style.overflow = ''
 })
 
 function switchLanguage() {
@@ -90,14 +125,64 @@ function switchLanguage() {
   }
 
   .languageButton {
-    width: 8rem;
+    background: transparent;
+    width: 3rem;
     height: 3rem;
     display: flex;
-    align-self: flex-end;
     align-items: center;
     justify-content: center;
-    margin: 0 2rem 2rem 0;
+    border-radius: 10%;
+    border: none;
+    transition: 0.15s;
   }
+
+  .languageButton:hover{
+  background-color: black;
+  }
+
+  .globe-icon {
+    position: absolute;
+    width: 2.2rem;
+    height: 2.2rem;
+    object-fit: contain;
+    filter: invert(1);
+    transition: filter 0.15s ease;
+  }
+
+  .languageButton:hover .globe-icon {
+  filter: invert(0); 
+}
+
+  .header-action {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .menuButton {
+    display: none;
+    background: transparent;
+    font-size: 2.2rem;
+    height: 3rem;
+    width: 3rem;
+    padding: 0 1rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10%;
+    border: none;
+    transition: 0.15s;
+  }
+
+  .menuButton:hover {
+    background-color: black;
+    color: white;
+  }
+
+  .nav-spacer {
+  height: 2em;
+  transition: height 0.15s ease-in-out;
+}
 
   @media screen and (max-width:50em) {
   .logo {
@@ -105,6 +190,14 @@ function switchLanguage() {
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .menuButton {
+    display: flex;
+  }
+
+  .nav-spacer {
+    height: 0; 
   }
   }
 </style>

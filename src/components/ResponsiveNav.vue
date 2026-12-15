@@ -17,11 +17,16 @@ export default {
 <style scoped>
   nav {
     background-color: var(--theme-bg-color);
-    width:100%;
+    width: 100%;
+    position: sticky;
+    left: 0;
     height: 2em;
     display: flex;
-    gap: 2em;
     grid-template-columns: repeat(auto-fit, 12em);
+  }
+
+  nav ::v-slotted(a:first-child) {
+    margin-left: 2rem;
   }
 
   nav ::v-slotted(a) {
@@ -33,26 +38,61 @@ export default {
     display: grid;
     align-items: center;
     justify-content: center;
-    margin-left: 2em;
+    height: auto;
+    padding: 0 1.2rem;
+  }
+
+  nav ::v-slotted(a.router-link-active) {
+  background-color: white;
+  color: var(--theme-bg-color);            
+}
+
+  nav ::v-slotted(a:hover) {
+    text-decoration: underline;
   }
 
 @media screen and (max-width:50em) {
   nav {
+    background-color: var(--theme-fg-color);
     position: absolute;
-    height:100vh;
-    top: 3em;
+    height: calc(100dvh - 6rem);
+    top: 6rem;
     left: 0;
-    width:12em;
-    display: grid;
-    grid-template-rows: repeat(auto-fit, 2em);
-    transition: 0.5s;
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transform-origin: top;
+    transform: translateY(0);
+    max-height: 100dvh;
+    transition: max-height 0.25s ease-in-out;
+    overflow: hidden;
+    z-index: 1000;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   }
   nav ::v-slotted(a) {
+    color: var(--theme-bg-color);
     justify-content: left;
     padding-left: 1em;
   }
+
+  nav ::v-slotted(a:first-child) {
+    padding-top: 1.5rem;
+    margin-left: 0;
+  }
+
+  nav ::v-slotted(a:hover) {
+    text-decoration: underline;
+    color: white;
+  }
+
+   nav ::v-slotted(a.router-link-active) {
+  background-color: transparent;           
+}
+
   .hide {
-    left:-12em;
+    max-height: 0;
+    pointer-events: none; 
   }
 }
 </style>
