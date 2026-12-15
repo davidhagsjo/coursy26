@@ -22,10 +22,8 @@
 	"toProgramOverview": "See all programs",
 	"ProgramOverviewDescription": "Browse our programs and find the right direction for your studies.",
 	"subjects": "Distribution of subjects",
-	"selectProfile": "Select profile:",
-	"commonCourses": "Only common courses",
-	"thesisProject": "Thesis project",
-	"bachelorProject": "Bachelor project",
-	"electiveCourses": "Elective courses",
-	"coursesInProfile": "Courses in profile"
+	"yourName": "Your name:",
+	"coursesPrograms": "Courses and programs",
+	"findYourEducation": "Find your education! Search among our courses and programs.",
+	"search": "Search"
 }

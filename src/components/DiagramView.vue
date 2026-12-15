@@ -30,6 +30,12 @@ export default {
     components: {
         BarDiagram
     },
+    props: {
+        programId: {
+            type: String,
+            required: true
+        }
+    },
 
     data() {
         return {
@@ -47,7 +53,7 @@ export default {
 
     computed: {
         selectedProgramID() {
-            return (this.$route.params.id || '').toUpperCase();
+            return (this.programID || '').toUpperCase();
         },
 
         availableProfiles() {
