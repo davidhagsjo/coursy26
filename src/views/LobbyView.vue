@@ -1,54 +1,70 @@
 <template>
-  <div>
-    <h1>{{ uiLabels.LobbyHeader }}</h1>
-    <p>{{ uiLabels.LobbySubHeader }}</p>
-  </div>
-  <div>
-    <div v-if="!joined">
-      <div class="dropdown">
-      <label> {{ uiLabels.ChooseProgram }}: </label>
-        <button type="button" class="dropdown-btn" v-on:click ="dropdownOpen = !dropdownOpen">
-          {{ pollId || "Välj student eller SYV" }}
+  <div class="uu-page uu-bg-wrapper">
+    <div
+      class="uu-bg-image">
+    </div>
+    <div class="uu-container uu-bg-content">
+      <div v-if="!joined" class="uu-card">
+      <h1>{{ uiLabels.LobbyHeader }}</h1>
+      <p class="uu-lead">{{ uiLabels.LobbySubHeader }}</p>
+      <div class="uu-form-group">
+      <label class="uu-label"> {{ uiLabels.ChooseProgram }}: </label>
+        <div class="uu-dropdown">
+        <button type="button" class="uu-dropdown-button" v-on:click ="dropdownOpen = !dropdownOpen">
+          <span>{{ pollId || "Välj student eller SYV" }}</span>
+          <span>▾</span>
         </button>
-      <ul v-if="dropdownOpen" class="dropdown-menu">
-        <li v-for="expert in experts" v-bind:key="expert.id" v-on:click="selectExpert(expert)">
-          <span class="status-dot" v-bind:class="expert.online ? 'online' : 'offline'"></span>
-          {{ expert.name }}
+      <ul v-if="dropdownOpen" class="uu-dropdown-menu">
+        <li v-for="expert in experts" v-bind:key="expert.id" v-on:click="selectExpert(expert)" v-bind:class="{ 'uu-offline-item':!expert.online }">
+          <span class="uu-status-dot" v-bind:class="expert.online ? 'uu-online' : 'uu-offline'"></span>
+          <span>{{ expert.name }}</span>
+          <span v-if="!expert.online" class="uu-offline-tag">(Offline)</span>
         </li>
       </ul>
     </div>
-      <label>
-        Ditt namn:
-        <input type="text" v-model="userName" v-on:keyup.enter="participateInPoll" placeholder="Namn">
+  </div>
+    <div class="uu-form-group">
+      <label class="uu-label">
+        {{ uiLabels.yourName }}
+        <input type="text" class="uu-input" v-model="userName" v-on:keyup.enter="participateInPoll" placeholder="Namn">
       </label>
-
-      <button v-on:click="participateInPoll">
-        {{ uiLabels.participateInPoll }}
+    </div>
+      <button class="uu-btn" v-on:click="participateInPoll">
+        {{ uiLabels.startChat }}
       </button>
     </div>
 
     <div v-if="joined">
-      <div v-if="chatState === 'queued'">
+      <div v-if="chatState === 'queued'" class="uu-banner">
         <h2>Du står i kö till {{ pollId }}</h2>
         <p>din köplats: <strong>{{ queuePosition }}</strong>. Chatten öppnas automatiskt när det är din tur!</p>
       </div>
-      <div v-else-if="chatState === 'active'">
-      <h2>Chatt med {{ this.pollId }}</h2>
-      <div v-for="(msg, index) in messages" v-bind:key="index">
-        <strong>{{ msg.sender }}:</strong> {{ msg.message }}
+    <div v-else-if="chatState === 'active'" class="uu-card">
+      <div class="uu-chat-header">
+        <h2>Chatt med {{ this.pollId }}</h2>
       </div>
-      <input type="text" v-model="newMessage" v-on:keyup.enter="sendMessage" placeholder="Skriv ett meddelande">
-      <button v-on:click="sendMessage">
+  <div class="uu-chat-box">
+    <div v-for="(msg, index) in messages" v-bind:key="index" class="uu-msg"
+    v-bind:class="msg.sender === userName ? 'uu-msg-own' : 'uu-msg-other'">
+    <span class="uu-msg-sender">{{ msg.sender }}</span>
+    <span>{{ msg.message }}</span>
+    </div>
+  </div>
+
+  <div class="uu-chat-input-row">
+      <input type="text" class="uu-input" v-model="newMessage" v-on:keyup.enter="sendMessage" placeholder="Skriv ett meddelande">
+      <button class="uu-btn" v-on:click="sendMessage">
         {{ uiLabels.sendMessage }}
       </button>
       </div>
-      <div v-else-if="chatState === 'ended'">
+  </div>
+      <div v-else-if="chatState === 'ended'" class="uu-card">
         <h2>Chatten har avslutats av {{ pollId }}.</h2>
         <p>Tack för att du chattade med oss!</p>
       </div>
   </div>
   </div> 
-
+</div>
 </template>
 
 <script>
@@ -75,6 +91,7 @@ export default {
       queuePosition: 0,
     }
   },
+
   created: function () {
     socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "participantsUpdate", p => this.participants = p );
@@ -139,51 +156,4 @@ export default {
 }
 </script>
 
-<style scoped>
-.dropdown {
-position: relative;
-width: 320px;
-margin: 0 auto 1rem auto;
-}
-
-.dropdown-btn {
-width: 100%;
-padding: 0.5rem;
-text-align: left;
-cursor: pointer;
-}
-
-.dropdown-menu {
-list-style: none;
-margin: 0;
-padding: 0;
-border: 1px solid #ccc;
-background: white;
-position: absolute;
-width: 100%;
-}
-
-.dropdown-menu li {
-padding: 0.5rem;
-cursor: pointer;
-display: flex;
-align-items: center;
-gap: 0.5rem;
-}
-
-.status-dot {
-width: 10px;
-height: 10px;
-border-radius: 50%;
-display: inline-block;
-}
-
-.online {
-background-color: green;
-}
-.offline {
-background-color: gray;
-}
-
-
-</style>
+<style src="../assets/UU-theme.css"></style>
