@@ -4,16 +4,16 @@
 <!-- ytan som visas då man valt program att jämföra-->
         <template v-if= "selectedCards.length === 0">
             <p class = "empty-hint">
-            Välkommen till jämförelsesidan för civilingenjörsprogram vid Uppsala Universitet!
+            {{uiLabels.welcomeJfrSida}}
             </p>
             <p class = "under-text">
-            Här kan du välja att jämföra två program sida vid sida genom att klicka på drop-down menyn ovan!</p>
+            {{uiLabels.explainTextJfrSida}}</p>
         </template>
 
          <!-- Dropdown meny för att välja vilka program som ska jämföras-->
         <div class = "dropdown-wrapper">
             <button class = "dropdown-button" @click= "isOpen = !isOpen">
-                <span> Välj utblidningar att jämföra (hårdkodat sv) ({{ selectedCards.length }}/2)</span>
+                <span> {{uiLabels.jfr}} ({{ selectedCards.length }}/2)</span>
                 <span> {{ isOpen ? '^' : '▾' }}</span>
             </button>
 
@@ -51,7 +51,7 @@
 import cardsDataSv from '../../server/data/program_card_sv.json'
 import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
-import { lang } from '@/language.js';
+import { uiLabels, lang } from '@/language.js';
 
 export default {
     name: 'ProgramCardView',
@@ -62,6 +62,7 @@ export default {
     data () {
         return {
             lang,
+            uiLabels,
             selectedCards: [], //öppnar en array där de valda korten hamnar
             isOpen: false //styr om dropdown menyn är öppen eller stängd
         }
