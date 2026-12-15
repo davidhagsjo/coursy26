@@ -62,7 +62,6 @@ export default {
     data () {
         return {
             lang,
-            uiLabel,
             selectedCards: [], //öppnar en array där de valda korten hamnar
             isOpen: false //styr om dropdown menyn är öppen eller stängd
         }
