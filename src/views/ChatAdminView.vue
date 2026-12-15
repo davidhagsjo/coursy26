@@ -143,8 +143,6 @@ export default {
       lang,
       uiLabels,
       pollId: "",
-      messages: [],
-      newMessage: "",
       isAuthenticated: false,
       passwordInput: "",
       loginError: false,
@@ -199,7 +197,7 @@ export default {
       else if (this.studyYear.trim() !== "") {
         this.expertSignature = name + " (Årskurs " + this.studyYear.trim() + ")";
       } else {
-        this.expertSignature = name + "(Student, )" + this.pollId + ")";
+        this.expertSignature = name + " (Student, )" + this.pollId + ")";
       }
       socket.emit("createPoll", {pollId: this.pollId, lang: this.lang })
       socket.emit("joinPoll", this.pollId);
@@ -245,7 +243,6 @@ export default {
         this.loginError = false;
       } else {
         this.loginError = true;
-        alert("Fel lösenord. Försök igen.");
         return;
       }
     }
