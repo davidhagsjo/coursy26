@@ -1,85 +1,133 @@
 <template>
-
-  <div v-if="!isAuthenticated">
-    <h1>Admin Login</h1>
-    <label>
-      Admin password:
-      <input type="password" v-model="passwordInput" v-on:keyup.enter="checkPassword" placeholder="Password">
-    </label>
-    <button v-on:click="checkPassword">
-      Login
-    </button>
-    <div v-if="loginError" style="color: red;">Incorrect password. Please try again.</div>
-  </div>
-  <div v-if="isAuthenticated">
-      <div>
-    <h1>Admin view</h1>
-  </div>
-  <div v-if="!activeChat">
-    <div class="dropdown">
-      <label> {{ uiLabels.ChooseProgram }}: </label>
-        <button type="button" class="dropdown-btn" v-on:click ="dropdownOpen = !dropdownOpen">
-          {{ pollId || "Välj program eller SYV" }}
+  <div class="uu-page">
+    <div class="uu-container">
+      <div v-if="!isAuthenticated" class="uu-card">
+        <h1>Admin Login</h1>
+        <div class="uu-form-group">
+          <label class="uu-label">
+            Admin password:
+            <input
+              type="password"
+              class="uu-input"
+              v-model="passwordInput"
+              v-on:keyup.enter="checkPassword"
+              placeholder="Password"
+            >
+          </label>
+        </div>
+        <button class="uu-btn" v-on:click="checkPassword">
+          Login
         </button>
-      <ul v-if="dropdownOpen" class="dropdown-menu">
-        <li v-for="expert in experts" v-bind:key="expert.id" v-on:click="selectExpert(expert)">
-          {{ expert.name }}
-        </li>
-      </ul>
-    </div>
-
-    <div style="margin-bottom: 1rem;">
-      <div>
-        <label>
-          Ditt namn:
-          <input type="text" v-model="expertName" placeholder="Namn">
-        </label>
-      </div>
-    </div>
-    <div v-if="pollId != 'SYV'" style="margin-top: 0.5 rem">
-      <div>
-        <label>
-          Årskurs (valfritt):
-          <input type="text" v-model="studyYear" placeholder="t.ex 2">
-        </label>
+        <div v-if="loginError" class="uu-error">
+          Incorrect password. Please try again.
+        </div>
       </div>
 
-    </div>
-    <button v-on:click="createPoll">
-      {{ uiLabels.startChat }}
-    </button>
-    </div>
-    <div v-if="activeChat">
-      <h2>Nu inloggad som {{ expertSignature }}</h2>
-      <button v-on:click="expertOffline">
-        {{ uiLabels.disconnect }}
-      </button>
-      <p><strong>I kö just nu:</strong> {{ waitingQueue.length }} st</p>
-    <div v-if="activeRooms.length > 0" style="margin: 1rem 0">
-      <button
-        v-for="room in activeRooms" v-bind:key="room.roomId" v-on:click="selectedRoomId = room.roomId">
-        Chatt med {{ room.visitorName }}
-      </button>
-    </div>
+      <div v-if="isAuthenticated">
+        <div v-if="!activeChat" class="uu-card">
+          <h1>Admin view</h1>
 
-    <div v-if="selectedRoomId">
-      <h3>Chattar med {{ activeRooms.find(r => r.roomId === selectedRoomId)?.visitorName }}
-        <button v-on:click="closeChat(selectedRoomId)">Stäng chatt</button>
-      </h3>
-      <div v-for="(msg, index) in messagesByRoom[selectedRoomId]" v-bind:key="index">
-        <strong>{{ msg.sender }}:</strong> {{ msg.message }}
+          <div class="uu-form-group">
+            <label class="uu-label">{{ uiLabels.ChooseProgram }}:</label>
+            <div class="uu-dropdown">
+              <button type="button" class="uu-dropdown-button" v-on:click="dropdownOpen = !dropdownOpen">
+                <span>{{ pollId || "Välj program eller SYV" }}</span>
+                <span>▾</span>
+              </button>
+              <ul v-if="dropdownOpen" class="uu-dropdown-menu">
+                <li v-for="expert in experts" v-bind:key="expert.id" v-on:click="selectExpert(expert)">
+                  {{ expert.name }}
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="uu-form-group">
+            <label class="uu-label">
+              Ditt namn:
+              <input type="text" class="uu-input" v-model="expertName" placeholder="Namn">
+            </label>
+          </div>
+
+          <div v-if="pollId != 'SYV'" class="uu-form-group">
+            <label class="uu-label">
+              Årskurs (valfritt):
+              <input type="text" class="uu-input" v-model="studyYear" placeholder="t.ex 2">
+            </label>
+          </div>
+
+          <button class="uu-btn" v-on:click="createPoll">
+            {{ uiLabels.startChat }}
+          </button>
+        </div>
+
+        <div v-if="activeChat" class="uu-card">
+          <div class="uu-admin-topbar">
+            <div>
+              <span class="uu-online-badge">Online</span>
+              <h2>Nu inloggad som {{ expertSignature }}</h2>
+            </div>
+            <button class="uu-btn" v-on:click="expertOffline">
+              {{ uiLabels.disconnect }}
+            </button>
+          </div>
+
+          <div class="uu-queue-info">
+            <span><strong>Aktiva chattar:</strong> {{ activeRooms.length }} / 2</span>
+            <span><strong>I kö just nu:</strong> {{ waitingQueue.length }} st</span>
+          </div>
+
+          <div v-if="activeRooms.length > 0" class="uu-tabs">
+            <button
+              v-for="room in activeRooms"
+              v-bind:key="room.roomId"
+              v-on:click="selectedRoomId = room.roomId"
+              class="uu-tab-btn"
+              v-bind:class="{ 'uu-tab-active': selectedRoomId === room.roomId }"
+            >
+              Chatt med {{ room.visitorName }}
+            </button>
+          </div>
+
+          <div v-if="selectedRoomId">
+            <div class="uu-chat-header">
+              <h3>Chattar med {{ activeRooms.find(r => r.roomId === selectedRoomId)?.visitorName }}</h3>
+              <button class="uu-btn" v-on:click="closeChat(selectedRoomId)">Stäng chatt</button>
+            </div>
+
+            <div class="uu-chat-box">
+              <div
+                v-for="(msg, index) in messagesByRoom[selectedRoomId]"
+                v-bind:key="index"
+                class="uu-msg"
+                v-bind:class="msg.sender === expertSignature ? 'uu-msg-own' : 'uu-msg-other'"
+              >
+                <span class="uu-msg-sender">{{ msg.sender }}</span>
+                <span>{{ msg.message }}</span>
+              </div>
+            </div>
+
+            <div class="uu-chat-input-row">
+              <input
+                type="text"
+                class="uu-input"
+                v-model="newMessage"
+                v-on:keyup.enter="sendMessage"
+                placeholder="Skriv ett meddelande"
+              >
+              <button class="uu-btn" v-on:click="sendMessage">
+                {{ uiLabels.sendMessage }}
+              </button>
+            </div>
+          </div>
+
+          <div v-else class="uu-banner">
+            <p>Inga aktiva chattar just nu. Väntar på studenter...</p>
+          </div>
+        </div>
       </div>
-      <input type="text" v-model="newMessage" v-on:keyup.enter="sendMessage" placeholder="Skriv ett meddelande">
-      <button v-on:click="sendMessage">
-        {{ uiLabels.sendMessage }}
-      </button>
-    </div>
-
-    <div v-else>
-      <p>Inga aktiva chattar just nu. Väntar på studenter...</p>
     </div>
   </div>
-</div>
 </template>
 
 <script>
@@ -205,35 +253,6 @@ export default {
 }
 </script>
 
-<style scoped>
-.dropdown {
-position: relative;
-width: 320px;
-margin: 0 auto 1rem auto;
-}
+<style src="../assets/UU-theme.css">
 
-.dropdown-btn {
-width: 100%;
-padding: 0.5rem;
-text-align: left;
-cursor: pointer;
-}
-
-.dropdown-menu {
-list-style: none;
-margin: 0;
-padding: 0;
-border: 1px solid #ccc;
-background: white;
-position: absolute;
-width: 100%;
-}
-
-.dropdown-menu li {
-padding: 0.5rem;
-cursor: pointer;
-display: flex;
-align-items: center;
-gap: 0.5rem;
-}
 </style>
