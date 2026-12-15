@@ -2,22 +2,15 @@
     <div class = "compare-page">
 
 <!-- ytan som visas då man valt program att jämföra-->
-        <div v-if= "selectedCards.length > 0" class = "Card-Grid">
-            <div v-for = "item in selectedCards" :key = "item.name" class = "card-slot">
-                <button class = "remove-button" @click = "removeCard(item.name)" title = "Ta bort från jämförelse">
-                    x Ta bort (hårdkodat sv)
-                </button>
-                <Card :card="item" />
-            </div> 
-        </div> 
-
-        <p v-else class = "empty-hint">
+        <template v-if= "selectedCards.length === 0">
+            <p class = "empty-hint">
             Välkommen till jämförelsesidan för civilingenjörsprogram vid Uppsala Universitet!
-        </p>
-        <p class = "under-text">
-        Här kan du välja att jämföra två program sida vid sida genom att klicka på drop-down menyn ovan!</p>
+            </p>
+            <p class = "under-text">
+            Här kan du välja att jämföra två program sida vid sida genom att klicka på drop-down menyn ovan!</p>
+        </template>
 
-        <!-- Dropdown meny för att välja vilka program som ska jämföras-->
+         <!-- Dropdown meny för att välja vilka program som ska jämföras-->
         <div class = "dropdown-wrapper">
             <button class = "dropdown-button" @click= "isOpen = !isOpen">
                 <span> Välj utblidningar att jämföra (hårdkodat sv) ({{ selectedCards.length }}/2)</span>
@@ -38,8 +31,16 @@
                 </li>
             </ul>
         </div>
-    </div>
 
+        <div v-if = "selectedCards.length > 0" class = "Card-Grid">
+            <div v-for = "item in selectedCards" :key = "item.name" class = "card-slot">
+                <button class = "remove-button" @click = "removeCard(item.name)" title = "Ta bort från jämförelse">
+                    x Ta bort (hårdkodat sv)
+                </button>
+                <Card :card="item" />
+            </div> 
+        </div> 
+    </div>
 
 
 </template>
