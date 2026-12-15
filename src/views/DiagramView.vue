@@ -21,6 +21,7 @@
 import BarDiagram from '../components/BarDiagram.vue'
 import allStudieplaner from '../../server/data/all_studieplaner.json'
 import courseNames from '../../server/data/course_names_sv.json'
+import { uiLabels, lang } from '@/language.js';
 
 export default {
     name: 'DiagramView',
@@ -30,7 +31,9 @@ export default {
 
     data() {
         return {
-            selectedProfile: ''
+            selectedProfile: '',
+            uiLabels,
+            lang,
         }
     },
 

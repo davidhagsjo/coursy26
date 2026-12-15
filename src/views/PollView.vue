@@ -13,6 +13,7 @@
 import QuestionComponent from '@/components/QuestionComponent.vue';
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
+import { uiLabels, lang } from '@/language.js';
 
 export default {
   name: 'PollView',
@@ -26,15 +27,15 @@ export default {
         a: []
       },
       pollId: "inactive poll",
-      submittedAnswers: {}
+      submittedAnswers: {},
+      lang,
+      uiLabels,
     }
   },
   created: function () {
     this.pollId = this.$route.params.id;
     socket.on( "questionUpdate", q => this.question = q );
     socket.on( "submittedAnswersUpdate", answers => this.submittedAnswers = answers );
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
     socket.emit( "joinPoll", this.pollId );
   },
   methods: {
