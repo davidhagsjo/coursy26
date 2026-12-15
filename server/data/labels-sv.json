@@ -20,5 +20,6 @@
 	"ChooseProgram": "Välj program",
 	"disconnect": "Koppla från",
 	"toProgramOverview": "Se alla program",
-	"ProgramOverviewDescription": "Bläddra bland våra program och hitta rätt inriktning för dina studier."
+	"ProgramOverviewDescription": "Bläddra bland våra program och hitta rätt inriktning för dina studier.",
+	"subjects": "Ämnesfördelning"
 }

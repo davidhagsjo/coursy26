@@ -54,7 +54,7 @@
         },
 
         totalProgramHP() {
-            if (this.program.code && this.program.code.endsWith('2Y')) return 300;
+            if (this.program.id && this.program.id.endsWith('2Y')) return 300;
             return 180;
         }
     },

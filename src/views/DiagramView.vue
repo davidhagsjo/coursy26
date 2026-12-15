@@ -13,7 +13,7 @@
                 </option>
             </select>
         </div>
-        <BarDiagram v-bind:program="valtProgram"/>
+        <BarDiagram v-bind:program="selectedProgram"/>
     </div>
 </template>
 
@@ -21,6 +21,9 @@
 import BarDiagram from '../components/BarDiagram.vue'
 import allStudieplaner from '../../server/data/all_studieplaner.json'
 import courseNames from '../../server/data/course_names_sv.json'
+import { Socket } from 'socket.io-client';
+import io from 'socket.io-client';
+const socket = io("localhost:3000");
 
 export default {
     name: 'DiagramView',
@@ -30,18 +33,18 @@ export default {
 
     data() {
         return {
-            selectedProfile: ''
+            selectedProfile: '',
         }
     },
 
     watch: {
-        valtProgramID() {
+        selectedProgramID() {
             this.selectedProfile = '';
         }
     },
 
     computed: {
-        valtProgramID() {
+        selectedProgramID() {
             return (this.$route.params.id || '').toUpperCase();
         },
 
@@ -49,7 +52,7 @@ export default {
             const profiles = new Set();
 
             Object.values(allStudieplaner).forEach(info => {
-                const programInfo = (info.in_programs ||[]).find(p => p.program === this.valtProgramID);
+                const programInfo = (info.in_programs ||[]).find(p => p.program === this.selectedProgramID);
                 if (programInfo && Array.isArray(programInfo['semester-period'])) {
                     programInfo['semester-period'].forEach(sp => {
                         if (sp.profile) {
@@ -62,10 +65,10 @@ export default {
             return Array.from(profiles).sort();
         },
 
-        valtProgram() {
+        selectedProgram() {
             const courses = Object.entries(allStudieplaner)
                 .map(([code, info]) => {
-                    const programInfo = (info.in_programs || []).find(p => p.program === this.valtProgramID);
+                    const programInfo = (info.in_programs || []).find(p => p.program === this.selectedProgramID);
                     if (!programInfo) return null;
 
                     const periods = programInfo['semester-period'] || [];
@@ -139,10 +142,10 @@ export default {
                 return acc;
             }, {});
 
-            const isHögskole = this.valtProgramID.endsWith('1Y');
-            const targetHP = isHögskole ? 180 : 300;
+            const isBachelor = this.selectedProgramID.endsWith('1Y');
+            const targetHP = isBachelor ? 180 : 300;
 
-            if (this.valtProgramID.endsWith('2Y')) {
+            if (this.selectedProgramID.endsWith('2Y')) {
                 courseSummary['Examensarbete'] = 30;
             }
 
@@ -165,7 +168,7 @@ export default {
             });
 
             return {
-                id: this.valtProgramID,
+                id: this.selectedProgramID,
                 courses,
                 subjects
             }
