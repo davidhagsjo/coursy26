@@ -1,6 +1,22 @@
  <template>
     <div class = "compare-page">
 
+<!-- ytan som visas då man valt program att jämföra-->
+        <div v-if= "selectedCards.length > 0" class = "Card-Grid">
+            <div v-for = "item in selectedCards" :key = "item.name" class = "card-slot">
+                <button class = "remove-button" @click = "removeCard(item.name)" title = "Ta bort från jämförelse">
+                    x Ta bort (hårdkodat sv)
+                </button>
+                <Card :card="item" />
+            </div> 
+        </div> 
+
+        <p v-else class = "empty-hint">
+            Välkommen till jämförelsesidan för civilingenjörsprogram vid Uppsala Universitet!
+        </p>
+        <p class = "under-text">
+        Här kan du välja att jämföra två program sida vid sida genom att klicka på drop-down menyn ovan!</p>
+
         <!-- Dropdown meny för att välja vilka program som ska jämföras-->
         <div class = "dropdown-wrapper">
             <button class = "dropdown-button" @click= "isOpen = !isOpen">
@@ -22,22 +38,10 @@
                 </li>
             </ul>
         </div>
-
-<!-- ytan som visas då man valt program att jämföra-->
-        <div v-if= "selectedCards.length > 0" class = "Card-Grid">
-            <div v-for = "item in selectedCards" :key = "item.name" class = "card-slot">
-                <button class = "remove-button" @click = "removeCard(item.name)" title = "Ta bort från jämförelse">
-                    x Ta bort (hårdkodat sv)
-                </button>
-                <Card :card="item" />
-            </div> 
-        </div> 
-
-        <p v-else class = "empty-hint">
-            Välkommen till jämförelsesidan för civilingenjörsprogram vid Uppsala Universitet!
-        </p class = "under-text">
-        <p>Här kan du välja att jämföra två program sida vid sida genom att klicka på drop-down menyn ovan!</p>
     </div>
+
+
+
 </template>
 
 
@@ -101,7 +105,7 @@ export default {
     position: relative;
     width: 26rem;
     max-width: 90%;
-    margin: 0 auto 1.5rem auto;
+    margin: 1.5rem auto
 }
 
 .dropdown-button {
@@ -117,6 +121,7 @@ export default {
     font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
+
 }
 
 .dropdown-list {
@@ -124,7 +129,7 @@ export default {
     top: 105%;
     left: 0;
     width: 100%;
-    max-height: 22rem;
+    max-height: 23.5rem;
     overflow-y: auto; 
     background: white;
     border: 1px solid #ccc;
