@@ -28,9 +28,9 @@
 
 
       <main class="search-content">
-        <h1>Kurser och program</h1>
-         <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
-         <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">Sök</button></form>
+        <h1>{{ uiLabels.coursesPrograms }}</h1>
+         <p class="intro">{{ uiLabels.findYourEducation }}</p>
+         <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">{{ uiLabels.search }}</button></form>
         
 <div class = "program-column">
   <ProgramOverviewMall
@@ -39,12 +39,7 @@
     :program = "item"
     @click= "$router.push(`/program/${kod}`)"</ProgramOverviewMall>/>
 </div>
-
-
-        <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
-        <p class="call-to-action">Datum för anmälan <span>→</span></p>
         <section class="search">
-          <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">Sök</button></form>
           <div class="filter-container">
             <button type="button" class="filter-button" v-for="filter in filters" :key="filter">{{ filter }}<span class="arrow"></span></button>
             <button type="button" class="more-filters" @click="showMoreFilters = !showMoreFilters" :aria-expanded="showMoreFilters">{{ showMoreFilters ? 'Visa färre filter' : 'Visa fler filter' }}<span class="arrow" :class="{ up: showMoreFilters }"></span></button>
@@ -53,13 +48,6 @@
         </section>
 
         <div class="additional-links"><p class="call-to-action">Sök kursplan och litteraturlista <span>→</span></p><p class="call-to-action">Sök utbildningsplan och studieplan <span>→</span></p></div>
-
-
-
-
-
-
-
 
         <p class="last-updated">Senast uppdaterad: 9 september 2026</p>
       </main>
