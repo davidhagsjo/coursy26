@@ -32,31 +32,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { RouterView, RouterLink } from 'vue-router'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
-import io from 'socket.io-client'
+import { uiLabels, switchLanguage } from '@/language.js'
 
-const socket = io('localhost:3000')
-
-const uiLabels = ref({})
-const lang = ref(localStorage.getItem('lang') || 'en')
 const hideNav = ref(true)
-
-onMounted(() => {
-  socket.on('uiLabels', (labels) => {
-    uiLabels.value = labels
-  })
-  socket.emit('getUILabels', lang.value)
-})
-
-function switchLanguage() {
-  lang.value = lang.value === 'en' ? 'sv' : 'en'
-  localStorage.setItem('lang', lang.value)
-  socket.emit('getUILabels', lang.value)
-
-  window.dispatchEvent(new CustomEvent('language-changed', { detail: lang.value }))
-}
 </script>
 
 <style scoped>

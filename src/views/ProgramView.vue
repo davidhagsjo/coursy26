@@ -30,8 +30,8 @@
           <div class="flip-card-inner" v-bind:style="rotation">
             <div class="flip-card-front">
               <Card
-                v-for="item in cards"
-                v-bind:key="item.id"
+                v-for="(item, kod) in cards"
+                v-bind:key="kod"
                 v-bind:card="item"
                 />
             </div>
@@ -151,10 +151,12 @@
 </template>
 
 <script>
-import cardsData from '../../server/data/program_card_sv.json'
+import cardsDataSv from '../../server/data/program_card_sv.json'
+import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
 import BarDiagram from '../components/BarDiagram.vue'
 import DiagramView from './DiagramView.vue'
+import { uiLabels, lang } from '@/language.js';
 
 export default {
   name: "ProgramView",
@@ -165,13 +167,20 @@ export default {
     data: function () {
       console.log(this.$route.params.id);
         return {
-            cards: [cardsData[this.$route.params.id]],
             rotation: {
                 transform: "rotateY(0deg)",
                 transition: "transform 0.6s"},
             isFlipped: false,
-            isFlipping: false
+            isFlipping: false,
+            lang,
         }
+    },
+    computed: {
+        cards() {
+          const cardsData = this.lang === "sv" ? cardsDataSv : cardsDataEn;
+            return [cardsData[this.$route.params.id]]
+        }
+      
     },
 
     methods: {

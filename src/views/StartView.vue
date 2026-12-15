@@ -41,33 +41,21 @@
 <script>
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
+import { uiLabels, lang } from '@/language.js';
 
 export default {
   name: 'StartView',
   data: function () {
     return {
-      uiLabels: {},
-      lang: localStorage.getItem( "lang") || "en",
+      uiLabels,
+      lang,
     }
-  },
-  created: function () {
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
-
-    this.onLanguageChanged = (event) => {
-      this.lang = event.detail;
-      socket.emit("getUILabels", this.lang);
-    };
-    window.addEventListener("language-changed", this.onLanguageChanged);
-  },
-  beforeUnmount: function () {
-    window.removeEventListener("language-changed", this.onLanguageChanged);
-  },
   }
+}
 </script>
 <style scoped>
 
-  .grid-section {
+.grid-section {
   background-color: #f3f3f3;
   padding: 3rem 2rem;
   font-family: "Gill Sans", "Lato", sans-serif;

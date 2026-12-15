@@ -56,6 +56,7 @@ import io from 'socket.io-client';
 import router from '../router';
 import expertsData from '../../server/data/experts.json';
 const socket = io("localhost:3000");
+import { uiLabels, lang } from '@/language.js';
 
 export default {
   name: 'LobbyView',
@@ -63,7 +64,8 @@ export default {
     return {
       userName: "",
       pollId: "",
-      uiLabels: {},
+      uiLabels,
+      lang,
       joined: false,
       lang: localStorage.getItem("lang") || "en",
       messages: [],
@@ -76,9 +78,7 @@ export default {
     }
   },
   created: function () {
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
     socket.on( "participantsUpdate", p => this.participants = p );
-    socket.emit( "getUILabels", this.lang );
     socket.on("chatMessage", msg => {this.messages.push(msg);});
     socket.on("onlineExpertsUpdate", onlineExperts => {
       this.experts.forEach(expert => {
@@ -94,15 +94,8 @@ export default {
     socket.on("chatEnded", () => {
       this.chatState = "ended";
     })
-    this.onLanguageChanged = (event) => {
-      this.lang = event.detail;
-      socket.emit("getUILabels", this.lang);
-    };
-    window.addEventListener("language-changed", this.onLanguageChanged);
   },
-  beforeUnmount: function () {
-    window.removeEventListener("language-changed", this.onLanguageChanged);
-  },
+    
   methods: {
     participateInPoll: function () {
       if (!this.userName || !this.pollId) {

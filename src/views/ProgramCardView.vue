@@ -1,8 +1,8 @@
  <template>
  <div class = "Card-Grid">
         <Card
-            v-for="item in cards"
-            v-bind:key="item.id"
+            v-for="(item, kod) in cards"
+            v-bind:key="kod"
             v-bind:card="item"
                 />
 </div>
@@ -12,8 +12,10 @@
 
 
 <script>
-import cardsData from '../../server/data/program_card_sv.json'
+import cardsDataSv from '../../server/data/program_card_sv.json'
+import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
+import { lang } from '@/language.js';
 
 export default {
     name: 'ProgramCardView',
@@ -22,9 +24,18 @@ export default {
     },
     data: function () {
         return {
-            cards: cardsData
+            lang,
         }
     },
+    computed: {
+    cards() {
+        const cardsData = this.lang === "sv"
+            ? cardsDataSv
+            : cardsDataEn;
+
+        return [cardsData[this.$route.params.id]];
+    }
+},
 }
 
 </script>

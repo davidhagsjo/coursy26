@@ -32,12 +32,12 @@
          <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
          <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">Sök</button></form>
         
-<div class = "program-kolumn">
+<div class = "program-column">
   <ProgramOverviewMall
     v-for = "(item, kod) in allPrograms"
     :key = "kod"
     :program = "item"
-    />
+    @click= "$router.push(`/program/${kod}`)"</ProgramOverviewMall>/>
 </div>
 
 
@@ -79,30 +79,42 @@
 </template>
 
 <script>
-
-import CardsData from '../../server/data/program_card_sv.json'
+import CardsDataSv from '../../server/data/program_card_sv.json'
+import CardsDataEn from '../../server/data/program_card_en.json'
 import ProgramOverviewMall from '../components/ProgramOverviewMall.vue'
+import { uiLabels, lang } from '@/language.js';
 
 export default {
-  name: "ProgramListView",
-  components: { 
-    ProgramOverviewMall
-},
-  data() {
-    return {
-      allPrograms: CardsData,
-      showMoreFilters: false,
+    name: "ProgramListView",
 
-      filters: ["Kurs eller program", "Termin", "Campus eller distans", "Nivå"],
-      extraFilters: ["Plats", "Undervisningsspråk", "Studietakt", "Undervisningstid", "Period", "Fakultet", "Institution"],
+    components: {
+        ProgramOverviewMall
+    },
 
-    };
-  }
+    data() {
+        return {
+            showMoreFilters: false,
+
+            filters: ["Kurs eller program", "Termin", "Campus eller distans", "Nivå"],
+
+            extraFilters: ["Plats", "Undervisningsspråk", "Studietakt", "Undervisningstid", "Period", "Fakultet", "Institution"],
+
+            lang,
+            uiLabels,
+        };
+    },
+
+    computed: {
+        allPrograms() {
+            return this.lang === "sv" ? CardsDataSv : CardsDataEn;
+        }
+    },
 };
 </script>
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap');
+
 
 /* Grundinställningar – typografiska värden och färger från det bifogade UU-designsystemet 8.0.1. */
 .search-view {

@@ -12,7 +12,7 @@
 </template>
 
 <script>
-
+    
     export default {
         name: 'ProgramOverviewView',
         props: {
@@ -39,6 +39,11 @@
     margin-top: 1rem;
     box-shadow: 5px 5px #70707036;
 
+}
+.card_header:hover {
+  transform: scale(1.015);
+  cursor: pointer;
+  transition: 0.15s ease;
 }
 
 .header_text {
