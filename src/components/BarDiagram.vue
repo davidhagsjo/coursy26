@@ -1,7 +1,7 @@
 <template>
     <div class="barDiagram">
         <header>
-            <h1>Ämnesfördelning</h1>
+            <h1>{{uiLabels.subjects}}</h1>
         </header>
 
         <div class="chartContainer" v-if="program.subjects && program.subjects.length">
@@ -11,7 +11,7 @@
 
                 <div class="barTrack">
                     <div class="barFill" :style="{height: getBarHeight(subject.totalHP),
-                        backgroundColor: getBarColor(subject.name)
+                        backgroundColor: getBarColor(subject.colorKey)
                     }">
                         <div class="tooltip">
                             <strong>{{ subject.name }} {{ subject.totalHP }} hp</strong>
@@ -38,12 +38,20 @@
 </template>
 
 <script>
-    export default {
+import { uiLabels } from '@/language.js';
+
+export default {
     name: 'BarDiagram',
     props: {
         program: {          //tar emot från BarDiagram i template DiagramView
             type: Object,
             required: true
+        }
+    },
+
+    data() {
+        return{
+            uiLabels
         }
     },
 
@@ -88,8 +96,11 @@
                 'industriell teknik': '#ECD43B',
                 'kvantteknologi': '#CEB017',
                 'examensarbete': '#8FA8C8',
+                'thesis project': '#8FA8C8',
                 'kandidatarbete': '#6B88B0',
-                'valbara kurser': '#525860'
+                'bachelor project': '#6B88B0',
+                'valbara kurser': '#525860',
+                'elective courses': '#525860'
             };
 
             const normalizedName = subjectName.toLowerCase().trim();

@@ -21,5 +21,11 @@
 	"disconnect": "Disconnect",
 	"toProgramOverview": "See all programs",
 	"ProgramOverviewDescription": "Browse our programs and find the right direction for your studies.",
-	"subjects": "Distribution of subjects"
+	"subjects": "Distribution of subjects",
+	"selectProfile": "Select profile:",
+	"commonCourses": "Only common courses",
+	"thesisProject": "Thesis project",
+	"bachelorProject": "Bachelor project",
+	"electiveCourses": "Elective courses",
+	"coursesInProfile": "Courses in profile"
 }

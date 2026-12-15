@@ -1,15 +1,15 @@
 <template>
     <div class="diagramView">
         <div v-if="availableProfiles.length > 0" class="profile-selector">
-            <label for="profile">Välj inriktning:</label>
+            <label for="profile">{{ uiLabels.selectProfile }}</label>
             <select id="profile" v-model="selectedProfile">
-                <option value="">Endast gemensamma kurser</option>
+                <option value="">{{ uiLabels.commonCourses }}</option>
                 <option
                     v-for="profile in availableProfiles"
                     :key="profile"
                     :value="profile"
                 >
-                    {{ profile }}
+                    {{ getProfileName(profile) }}
                 </option>
             </select>
         </div>
@@ -19,9 +19,11 @@
 
 <script>
 import BarDiagram from '../components/BarDiagram.vue'
-import allStudieplaner from '../../server/data/all_studieplaner.json'
-import courseNames from '../../server/data/course_names_sv.json'
-import { uiLabels, lang } from '@/language.js';
+import classificationsSv from '../../server/data/all_studieplaner.json'
+import classificationsEn from '../../server/data/classifications-profiles_en.json'
+import courseNamesSv from '../../server/data/course_names_sv.json'
+import courseNamesEn from '../../server/data/course_names_en.json'
+import { lang, uiLabels } from '@/language.js';
 
 export default {
     name: 'DiagramView',
@@ -51,7 +53,7 @@ export default {
         availableProfiles() {
             const profiles = new Set();
 
-            Object.values(allStudieplaner).forEach(info => {
+            Object.values(classificationsSv).forEach(info => {
                 const programInfo = (info.in_programs ||[]).find(p => p.program === this.selectedProgramID);
                 if (programInfo && Array.isArray(programInfo['semester-period'])) {
                     programInfo['semester-period'].forEach(sp => {
@@ -66,7 +68,7 @@ export default {
         },
 
         selectedProgram() {
-            const courses = Object.entries(allStudieplaner)
+            const courses = Object.entries(classificationsSv)
                 .map(([code, info]) => {
                     const programInfo = (info.in_programs || []).find(p => p.program === this.selectedProgramID);
                     if (!programInfo) return null;
@@ -116,54 +118,108 @@ export default {
                     }
 
                     let courseName = '';
+                    let colorKey = '';
 
                     if (isElective) {
                         if (matchingProfilePeriods.length > 0) {
-                            courseName = 'Kurser inom inriktning ' + this.selectedProfile +'';
+                            colorKey = 'Kurser inom inriktning' + this.selectedProfile;
+
+                            if (this.lang === 'en') {
+                                const translatedProfile = classificationsEn.profiles[this.selectedProfile] || this.selectedProfile;
+                                courseName = this.uiLabels.coursesInProfile +' '+ translatedProfile;
+                            } else {
+                                courseName = this.uiLabels.coursesInProfile +' '+ this.selectedProfile;
+                            }
                         } else {
                             return null;
                         }
                     } else {
                         const cleanedClassification = info.classifications?.[0]?.replace(/\s+[A-Z0-9]{3}$/i, '');
-                        courseName = cleanedClassification || info.name || code;
+                        colorKey = cleanedClassification || info.name || code;
+
+                        if (this.lang === 'en') {
+                            if (cleanedClassification && classificationsEn.classifications[cleanedClassification]) {
+                                courseName = classificationsEn.classifications[cleanedClassification];
+                            } else {
+                                courseName = colorKey;
+                            }
+                        } else {
+                            courseName = colorKey;
+                        }
+                    }
+
+                    let title = '';
+
+                    if (this.lang == 'en') {
+                        if (courseNamesEn[code]) {
+                            title = courseNamesEn[code][0];
+                        } else {
+                            title = info.name || code;
+                        }
+                    } else {
+                        if (courseNamesSv[code]) {
+                            title = courseNamesSv[code][0];
+                        } else {
+                            title = info.name || code;
+                        }
                     }
 
                     return {
                         code,
+                        colorKey: colorKey,
                         name: courseName,
-                        courseTitle: courseNames[code]?.[0] || info.name || code,
+                        courseTitle: title,
                         hp: info.credits
                     };
                 })
                 .filter(Boolean);
 
             const courseSummary = courses.reduce((acc, course) => {
-                acc[course.name] = (acc[course.name] || 0) + course.hp;
+                if (!acc[course.name]) {
+                    acc[course.name] = {
+                        totalHP: 0,
+                        colorKey: course.colorKey
+                    };
+                }
+                acc[course.name].totalHP += course.hp;
                 return acc;
             }, {});
 
             const isBachelor = this.selectedProgramID.endsWith('1Y');
-            const targetHP = isBachelor ? 180 : 300;
-
-            if (this.selectedProgramID.endsWith('2Y')) {
-                courseSummary['Examensarbete'] = 30;
+            let targetHP = 300;
+            if (isBachelor) {
+                targetHP = 180;
             }
 
-            courseSummary['Kandidatarbete'] = 15;
+            if (this.selectedProgramID.endsWith('2Y')) {
+                courseSummary[this.uiLabels.thesisProject] = {
+                    totalHP: 30,
+                    colorKey: 'Examensarbete'
+                };
+            }
 
-            const totalCalculatedHP = Object.values(courseSummary).reduce((sum, hp) => sum + hp, 0);
+            courseSummary[this.uiLabels.bachelorProject] = {
+                totalHP: 15,
+                colorKey: 'Kandidatarbete'
+            }
+
+            const totalCalculatedHP = Object.values(courseSummary).reduce((sum, item) => sum + item.totalHP, 0);
             const remainingHP = targetHP - totalCalculatedHP;
 
             if (remainingHP > 0) {
-                courseSummary['Valbara kurser'] = remainingHP;
+                courseSummary[this.uiLabels.electiveCourses] = {
+                    totalHP: remainingHP,
+                    colorKey: 'Valbara kurser'
+                }
             }
 
-            const subjects = Object.entries(courseSummary).map(([name, totalHP]) => ({
-                name,
-                totalHP
+            const subjects = Object.entries(courseSummary).map(([name, data]) => ({
+                name: name,
+                totalHP: data.totalHP,
+                colorKey: data.colorKey
             })).sort((a, b) => {
-                if (a.name === 'Valbara kurser') return 1;
-                if (b.name === 'Valbara kurser') return -1;
+                if (a.colorKey === 'Valbara kurser') return 1;
+                if (b.colorKey === 'Valbara kurser') return -1;
                 return b.totalHP - a.totalHP;
             });
 
@@ -172,6 +228,17 @@ export default {
                 courses,
                 subjects
             }
+        }
+    },
+
+    methods: {
+        getProfileName(profile) {
+            if (this.lang === 'en') {
+                if (classificationsEn.profiles[profile]) {
+                    return classificationsEn.profiles[profile]
+                }
+            }
+            return profile;
         }
     }
 }
