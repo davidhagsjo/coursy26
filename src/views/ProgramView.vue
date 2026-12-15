@@ -1,20 +1,7 @@
 <!--Större delen av sidan har återskapats från UU.se med hjälp av ChatGPT AI. Undantaget är "flip-card" under main.-->
 <template>
   <div class="program-view">
-    <header>
-      <div class="top-bar">
-        <div class="container">
-          <span class="current-site">uu.se</span><span>Student</span><span>Medarbetare</span><span>Alumn</span>
-        </div>
-      </div>
-      <div class="header-inner container">
-        <div class="brand">
-          <span class="brand-symbol" aria-hidden="true">UU</span>
-          <div><strong>UPPSALA<br>UNIVERSITET</strong><small>Studieprototyp</small></div>
-        </div>
-        <div class="header-options"><span>⌕ Sök</span><span>◉ English</span><span>☰ Meny</span></div>
-      </div>
-    </header>
+    
   
     <div class="container breadcrumbs">Uppsala universitet / Utbildning / System i teknik och samhälle</div>
   
@@ -50,14 +37,17 @@
             </div>
             <div class="flip-card-back">
               <div class="cardItem">
-                <p>Diagram placeholder</p>
+                <DiagramView v-on:click.stop/>
+                <button v-on:click.stop="flipCard" class="flip-button">
+                Visa programinformation
+                </button> 
               </div>
             </div>
           </div>
         </div>
         <!--Här börjar resten av sidan med information från respektive program, i det här fallet STS-programmet.-->
         <p class="intro">Hur förändrar ny teknik vårt samhälle? På STS kombinerar du ingenjörsvetenskap med kunskap om människor, miljö och samhällsutveckling för att förstå och utveckla framtidens tekniska system.</p>
-  
+        <DiagramView/>
         <div class="content-layout">
           <div class="program-content">
             <section class="program-section">
@@ -164,11 +154,14 @@
 <script>
 import cardsData from '../../server/data/program_card_sv.json'
 import Card from '../components/OneCardView.vue'
+import BarDiagram from '../components/BarDiagram.vue'
+import DiagramView from './DiagramView.vue'
 
 export default {
   name: "ProgramView",
   components: {
-        Card
+        Card,
+        DiagramView,
     },
     data: function () {
       console.log(this.$route.params.id);

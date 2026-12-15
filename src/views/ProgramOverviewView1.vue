@@ -1,20 +1,7 @@
 <!-- Statisk sökprototyp baserad på projektets ProgramView. -->
 <template>
   <div class="search-view">
-    <header>
-      <div class="top-bar">
-        <div class="container">
-          <span class="current-site">uu.se</span><span>Student</span><span>Medarbetare</span><span>Alumn</span>
-        </div>
-      </div>
-      <div class="header-inner container">
-        <div class="brand">
-          <span class="brand-symbol" aria-hidden="true">UU</span>
-          <div><strong>UPPSALA<br>UNIVERSITET</strong><small>Studieprototyp</small></div>
-        </div>
-        <div class="header-options"><span>⌕ Sök</span><span>◉ English</span><span>☰ Meny</span></div>
-      </div>
-    </header>
+    
   
     <div class="container breadcrumbs">Uppsala universitet / Utbildning / Kurser och program</div>
   
@@ -38,8 +25,22 @@
         </ul>
       </aside>
   
+
+
       <main class="search-content">
         <h1>Kurser och program</h1>
+         <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
+         <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">Sök</button></form>
+        
+<div class = "program-kolumn">
+  <ProgramOverviewMall
+    v-for = "(item, kod) in allPrograms"
+    :key = "kod"
+    :program = "item"
+    />
+</div>
+
+
         <p class="intro">Hitta din utbildning! Sök bland våra kurser och program.</p>
         <p class="call-to-action">Datum för anmälan <span>→</span></p>
         <section class="search">
@@ -56,15 +57,6 @@
 
 
 
-
-
-<div class = "program-kolumn">
-  <ProgramOverviewMall
-    v-for = "(item, kod) in allPrograms"
-    :key = "kod"
-    :program = "item"
-    />
-</div>
 
 
 

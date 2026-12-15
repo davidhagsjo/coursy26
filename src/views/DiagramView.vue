@@ -173,3 +173,20 @@ export default {
     }
 }
 </script>
+<style scoped>
+.diagramView {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.profile-selector {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-shrink: 0;
+}
+</style>

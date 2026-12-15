@@ -94,6 +94,14 @@ export default {
     socket.on("chatEnded", () => {
       this.chatState = "ended";
     })
+    this.onLanguageChanged = (event) => {
+      this.lang = event.detail;
+      socket.emit("getUILabels", this.lang);
+    };
+    window.addEventListener("language-changed", this.onLanguageChanged);
+  },
+  beforeUnmount: function () {
+    window.removeEventListener("language-changed", this.onLanguageChanged);
   },
   methods: {
     participateInPoll: function () {

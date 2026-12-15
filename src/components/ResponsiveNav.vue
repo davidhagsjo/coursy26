@@ -19,8 +19,9 @@ export default {
     background-color: var(--theme-bg-color);
     width:100%;
     height: 2em;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, 10em);
+    display: flex;
+    gap: 2em;
+    grid-template-columns: repeat(auto-fit, 12em);
   }
 
   nav ::v-slotted(a) {
@@ -32,7 +33,7 @@ export default {
     display: grid;
     align-items: center;
     justify-content: center;
-    border-left: 1px solid gray;
+    margin-left: 2em;
   }
 
 @media screen and (max-width:50em) {
