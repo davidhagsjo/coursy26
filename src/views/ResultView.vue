@@ -13,6 +13,7 @@
 import BarsComponent from '@/components/BarsComponent.vue';
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
+import { uiLabels, lang } from '@/language.js';
 
 export default {
   name: 'ResultView',
@@ -21,7 +22,8 @@ export default {
   },
   data: function () {
     return {
-      lang: localStorage.getItem("lang") || "en",
+      lang,
+      uiLabels,
       pollId: "",
       question: "",
       submittedAnswers: {}
@@ -29,10 +31,10 @@ export default {
   },
   created: function () {
     this.pollId = this.$route.params.id
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
+    
     socket.on("submittedAnswersUpdate", update => this.submittedAnswers = update);
     socket.on("questionUpdate", update => this.question = update );
-    socket.emit( "getUILabels", this.lang );
+    
     socket.emit( "joinPoll", this.pollId );
   }
 }

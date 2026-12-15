@@ -21,9 +21,7 @@
 import BarDiagram from '../components/BarDiagram.vue'
 import allStudieplaner from '../../server/data/all_studieplaner.json'
 import courseNames from '../../server/data/course_names_sv.json'
-import { Socket } from 'socket.io-client';
-import io from 'socket.io-client';
-const socket = io("localhost:3000");
+import { uiLabels, lang } from '@/language.js';
 
 export default {
     name: 'DiagramView',
@@ -34,6 +32,8 @@ export default {
     data() {
         return {
             selectedProfile: '',
+            uiLabels,
+            lang,
         }
     },
 

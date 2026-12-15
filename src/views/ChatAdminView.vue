@@ -86,14 +86,15 @@
 import io from 'socket.io-client';
 const socket = io("localhost:3000");
 import expertsData from '../../server/data/experts.json';
+import { uiLabels, lang } from '@/language.js';
 
 export default {
   name: 'CreateView',
   data: function () {
     return {
-      lang: localStorage.getItem("lang") || "en",
+      lang,
+      uiLabels,
       pollId: "",
-      uiLabels: {},
       messages: [],
       newMessage: "",
       isAuthenticated: false,
@@ -115,8 +116,6 @@ export default {
     }
   },
   created: function () {
-    socket.on( "uiLabels", labels => this.uiLabels = labels );
-    socket.emit( "getUILabels", this.lang );
 
     socket.on("expertRoomsUpdate", list => {
       this.activeRooms = list.slice(0,2);
@@ -138,14 +137,6 @@ export default {
       }
       this.messagesByRoom[msg.roomId].push(msg);
     });
-    this.onLanguageChanged = (event) => {
-      this.lang = event.detail;
-      socket.emit("getUILabels", this.lang);
-    };
-    window.addEventListener("language-changed", this.onLanguageChanged);
-  },
-  beforeUnmount: function () {
-    window.removeEventListener("language-changed", this.onLanguageChanged);
   },
   methods: {
     createPoll: function () {
