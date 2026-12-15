@@ -37,7 +37,7 @@
     v-for = "(item, kod) in allPrograms"
     :key = "kod"
     :program = "item"
-    @click= "$router.push(`/program/${kod}`)"</ProgramOverviewMall>/>
+    @click= "$router.push(`/program/${kod}`)"/>
 </div>
         <section class="search">
           <div class="filter-container">
