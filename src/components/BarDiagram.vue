@@ -16,7 +16,7 @@
                         <div class="tooltip">
                             <strong>{{ subject.name }} {{ subject.totalHP }} hp</strong>
                                 <ul v-if="getCoursesForSubject(subject.name).length > 0">
-                                    <li v-for="course in getCoursesForSubject(subject.name)" :key="course.code">
+                                    <li v-for="course in getVisibleCourses(subject.name)" :key="course.code">
                                         <a :href="`https://www.uu.se/utbildning/kurs?query=${course.code}`"
                                             target="_blank"
                                             rel="noopener norefferer"
@@ -26,6 +26,13 @@
                                         </a>
                                     </li>
                                 </ul>
+                            <span 
+                                v-if="getCoursesForSubject(subject.name).length > 10"
+                                class="showMore"
+                                @click.stop="toggleCourses(subject.name)"
+                            >
+                                {{ expandedSubjects[subject.name] ? 'Visa mindre ▴' : 'Visa mer ▾' }}
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -51,7 +58,8 @@ export default {
 
     data() {
         return{
-            uiLabels
+            uiLabels,
+            expandedSubjects: {}
         }
     },
 
@@ -115,7 +123,20 @@ export default {
         getPercentage(hp) {
             if (this.totalProgramHP === 0) return 0;
             return Math.round((hp / this.totalProgramHP) * 100)
+        },
+        toggleCourses(subjectName) {
+            this.expandedSubjects[subjectName] = !this.expandedSubjects[subjectName];
+        },
+
+        getVisibleCourses(subjectName) {
+            const courses = this.getCoursesForSubject(subjectName);
+
+        if (this.expandedSubjects[subjectName]) {
+            return courses;
         }
+
+        return courses.slice(0, 10);
+        },
     }
 }
 </script>
@@ -226,4 +247,17 @@ export default {
     text-decoration: underline;
     color: #a2d2ff
 }
+
+.showMore {
+    display: block;
+    margin-top: 0.5rem;
+    color: #a2d2ff;
+    cursor: pointer;
+    text-align: center;
+}
+
+.showMore:hover {
+    text-decoration: underline;
+}
+
 </style>
