@@ -71,7 +71,7 @@ export default {
 
 </script>
 
-<style>
+<style scoped>
 .cardItem {
     padding: 0rem;
     margin: 0 20px 20px 20px;
