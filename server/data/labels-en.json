@@ -26,7 +26,8 @@
 	"findYourEducation": "Find your education! Search among our courses and programs.",
 	"search": "Search",
 
-	"welcomeJfrSida" : "Velkom to the comparisasion sajt for the civil ingenjeering programs of the Uppsala University!",
-	"explainTextJfrSida" : "Here is wer u can choos too programs to comparison on sajd by sajd when klick on drop-down menu above.",
-	"jfr" : "Choos edukations to comparison on."
+	"welcomeJfrSida" : "Welcome to the comparison page for engineering programs at Uppsala University",
+	"explainTextJfrSida" : "Here you are able to choose two programs from the drop-down menu below and compare their cards side by side!",
+	"jfr" : "Choose programs",
+	"removeButton" : "x Remove"
 }

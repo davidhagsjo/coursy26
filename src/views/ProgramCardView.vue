@@ -35,7 +35,7 @@
         <div v-if = "selectedCards.length > 0" class = "Card-Grid">
             <div v-for = "item in selectedCards" :key = "item.name" class = "card-slot">
                 <button class = "remove-button" @click.stop = "removeCard(item.name)" title = "Ta bort från jämförelse">
-                    x Ta bort (hårdkodat sv)
+                    x
                 </button>
                 <div class="flip-card" @click="flipCard(item.name)">
                   <div class="flip-card-inner" :style="{ transform: flippedCards[item.name] ? 'rotateY(180deg)' : 'rotateY(0deg)' }">
