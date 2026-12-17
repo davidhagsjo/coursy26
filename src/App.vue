@@ -43,14 +43,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { RouterView, RouterLink } from 'vue-router'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
 import io from 'socket.io-client'
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { uiLabels, lang, switchLanguage } from '@/language.js'
 
 const socket = io('localhost:3000')
-import { uiLabels, switchLanguage } from '@/language.js'
 
 const hideNav = ref(true)
 const desktopMediaQuery = window.matchMedia('(min-width: 50em)')
@@ -67,7 +66,7 @@ watch(hideNav, (isHidden) => {
 
 function handleScreenChange(e) {
   if (e.matches) {
-    hideNav.value = true 
+    hideNav.value = true
   }
 }
 
@@ -82,17 +81,9 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   desktopMediaQuery.removeEventListener('change', handleScreenChange)
-document.body.style.overflow = ''
-document.documentElement.style.overflow = ''
+  document.body.style.overflow = ''
+  document.documentElement.style.overflow = ''
 })
-
-function switchLanguage() {
-  lang.value = lang.value === 'en' ? 'sv' : 'en'
-  localStorage.setItem('lang', lang.value)
-  socket.emit('getUILabels', lang.value)
-
-  window.dispatchEvent(new CustomEvent('language-changed', { detail: lang.value }))
-}
 </script>
 
 <style scoped>
