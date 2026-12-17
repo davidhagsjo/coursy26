@@ -27,7 +27,8 @@
 
   <div class="header-action">
     <button v-on:click="switchLanguage" class="languageButton">
-        <img src="/img/globe.svg" :alt="uiLabels.changeLanguage" :title="uiLabels.ChangeLanguage" class="globe-icon"/>
+      <img src="/img/globe.svg" :alt="uiLabels.changeLanguage" :title="uiLabels.ChangeLanguage" class="globe-icon"/>
+      <span class="languagetext">{{ uiLabels.changeLanguage }} </span>  
     </button>
 
     <button class="menuButton" @click="hideNav = !hideNav">
@@ -122,26 +123,35 @@ function switchLanguage() {
     height:6rem;
     vertical-align: bottom;
     margin-right: 0.5rem; 
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
   }
 
   .languageButton {
     background: transparent;
-    width: 3rem;
+    width: auto;
     height: 3rem;
+    padding: 0 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10%;
+    gap: 0.5rem;
+    border-radius: 6px;
     border: none;
     transition: 0.15s;
   }
 
   .languageButton:hover{
   background-color: black;
+  color: white;
+  }
+
+  .languagetext {
+    font-size: 1rem;
+    white-space: nowrap;
   }
 
   .globe-icon {
-    position: absolute;
     width: 2.2rem;
     height: 2.2rem;
     object-fit: contain;
@@ -185,19 +195,29 @@ function switchLanguage() {
 }
 
   @media screen and (max-width:50em) {
-  .logo {
+  
+    .languagetext {
+      display: none;
+    }
+
+    .languageButton {
+      width: 3rem;
+      padding: 0;
+    }
+
+    .logo {
     font-size: 5vw;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
+    }
 
-  .menuButton {
-    display: flex;
-  }
+    .menuButton {
+     display: flex;
+    }
 
-  .nav-spacer {
-    height: 0; 
-  }
+    .nav-spacer {
+      height: 0; 
+    }
   }
 </style>

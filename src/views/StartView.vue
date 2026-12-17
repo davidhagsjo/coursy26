@@ -1,8 +1,7 @@
 <template>
-  <section class="grid-section">
-    <div class="grid-container">
 
-      <h1>{{ uiLabels["sales-pitch"] }}</h1>
+ <section class="grid-section">
+    <div class="grid-container">
 
       <div class="start-grid"> 
         <router-link to="/programs/" class="uu-card">
@@ -23,11 +22,11 @@
         <span class="arrow-btn">→</span>
         </router-link>
 
-        <router-link to="/adminChat/" class="uu-card">
-        <img src="/img/uu_admin.jpeg" alt="Admin"/>
+        <router-link to="/programcard/" class="uu-card">
+        <img src="/img/uu_admin.jpeg" alt="Compare educations"/>
         <div class="start-card-body">
-          <h3>{{uiLabels.adminView}}</h3>
-          <p>{{ uiLabels.adminViewDescription }}</p>
+          <h3>{{uiLabels.toCards}}</h3>
+          <p>{{ uiLabels.toCardsDescription }}</p>
           </div>
           <span class="arrow-btn">→</span>
         </router-link>
@@ -67,10 +66,21 @@ export default {
 </script>
 <style scoped>
 
+h1 {
+  font-size: 3rem;
+  color: white;
+}
+
   .grid-section {
   background-color: #f3f3f3;
-  padding: 3rem 2rem;
+  padding: 3rem 2rem 4rem;
   font-family: "Gill Sans", "Lato", sans-serif;
+  min-height: calc(100vh - 9rem);
+  background:
+    url("/img/domkyrkan.jpg") top center / cover no-repeat;
+
+  display: flex;
+  align-items: center;
 }
 
 .grid-container {
@@ -91,13 +101,16 @@ export default {
   display: flex;
   flex-direction: column;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
 }
 
 .uu-card img {
-  width: 100%;
+  width: calc(100% - 1.2rem);;
   height: 180px;
+  margin: 0.6rem 0.6rem 0;
   object-fit: cover;
   transition: 0.4s;
+  border-radius: 8px;
 }
 
 .start-card-body {
@@ -128,6 +141,7 @@ export default {
   border-color: #990000;
   color: #ffffff;
 }
+
 
 @media screen and (max-width: 50em) {
   .grid-section {

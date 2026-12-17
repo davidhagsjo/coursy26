@@ -53,10 +53,11 @@ export default {
 
 @media screen and (max-width:50em) {
   nav {
+    border-top: 0.5px solid #ccc;
     background-color: var(--theme-fg-color);
     position: absolute;
-    height: calc(100dvh - 6rem);
-    top: 6rem;
+    height: calc(100dvh - 7rem);
+    top: 7rem;
     left: 0;
     width:100%;
     display: flex;
