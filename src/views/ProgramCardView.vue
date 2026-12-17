@@ -34,12 +34,25 @@
 
         <div v-if = "selectedCards.length > 0" class = "Card-Grid">
             <div v-for = "item in selectedCards" :key = "item.name" class = "card-slot">
-                <button class = "remove-button" @click = "removeCard(item.name)" title = "Ta bort från jämförelse">
+                <button class = "remove-button" @click.stop = "removeCard(item.name)" title = "Ta bort från jämförelse">
                     x Ta bort (hårdkodat sv)
                 </button>
-                <Card :card="item" />
+                <div class="flip-card" @click="flipCard(item.name)">
+                  <div class="flip-card-inner" :style="{ transform: flippedCards[item.name] ? 'rotateY(180deg)' : 'rotateY(0deg)' }">
+                    <div class="flip-card-front">
+                      <Card :card="item" />
+                    </div>
+                    <div class="flip-card-back">
+                      <div class="cardItem">
+                        <DiagramView @click.stop />
+                        <button @click.stop="flipCard(item.name)" class="flip-button">Visa programinformation</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
             </div> 
-        </div> 
+        </div>
+
     </div>
 
 
@@ -57,13 +70,15 @@ export default {
     name: 'ProgramCardView',
 
     components: {
-        Card
+        Card,
+        DiagramView
     },
     data () {
         return {
             lang,
             uiLabels,
             selectedCards: [], //öppnar en array där de valda korten hamnar
+            flippedCards: {},
             isOpen: false //styr om dropdown menyn är öppen eller stängd
         }
     },
@@ -97,6 +112,9 @@ export default {
         },
         removeCard(name) {
             this.selectedCards = this.selectedCards.filter((c) => c.name !== name)
+        },
+        flipCard(name) {
+            this.flippedCards[name] = !this.flippedCards[name];
         }
     }
 }
@@ -208,7 +226,7 @@ export default {
 .Card-Grid :deep(.cardItem) {
     padding: 0;
     margin: 0;
-    background-color: rgba(229, 227, 227, 0.754);
+    background-color: #e5e3e3;
     width: 100%;
     height: 35rem;
     border-radius: 10px;
@@ -292,6 +310,37 @@ export default {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
     font-size: 1.3rem;
 
+}
+
+/*Flippa korten*/
+
+.flip-card {
+  width: 100%;
+  height: 35rem;
+  perspective: 5000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card-front,
+.flip-card-back {
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotateY(180deg);
 }
 
 
