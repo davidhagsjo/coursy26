@@ -14,7 +14,7 @@
         </router-link>
 
         <router-link to="/lobby/" class="uu-card">
-        <img src="/img/uu_student.webp" alt="Chat"/>
+        <img src="/img/uu_joel.jpg" alt="Chat"/>
         <div class="start-card-body">
           <h3>{{uiLabels.ChatWithStudent}}</h3>
           <p>{{ uiLabels.LobbySubHeader }}</p>
