@@ -65,7 +65,7 @@ import cardsDataSv from '../../server/data/program_card_sv.json'
 import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
 import { uiLabels, lang } from '@/language.js'
-import DiagramView from './DiagramView.vue';
+import DiagramView from '../components/DiagramView.vue';
 
 export default {
     name: 'ProgramCardView',
