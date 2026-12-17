@@ -24,5 +24,11 @@
 	"yourName": "Ditt namn:",
 	"coursesPrograms": "Kurser och program",
 	"findYourEducation": "Hitta din utbildning! Sök bland våra kurser och program.",
-	"search": "Sök"
+	"search": "Sök",
+
+	"welcomeJfrSida" : "Välkommen till jämförelsesidan för civilingenjörsprogram vid Uppsala Universitet!",
+	"explainTextJfrSida" : "Här kan du välja att jämföra två program sida vid sida genom att klicka på drop-down menyn ovan!",
+	"jfr" : "Välj utblidningar att jämföra",
+	"removeButton" : "x Ta bort"
+
 }
