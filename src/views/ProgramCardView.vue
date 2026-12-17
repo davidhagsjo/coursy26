@@ -19,15 +19,15 @@
 
             <ul v-if="isOpen" class = "dropdown-list">
                 <li
-                    v-for= "(item, name) in cards"
-                    :key= "item.name"
+                    v-for= "(item, key) in cards"
+                    :key= "key"
                     class = "dropdown-item"
-                    :class = "{'is-selected': isSelected(item)}"
-                    @click = "toggleCard(item)"
+                    :class = "{'is-selected': isSelected(key)}"
+                    @click = "toggleCard(item, key)"
                     >
                     <img :src= "item.url" :alt = "item.name" class = "thumb" />. <!--Varje alt. visas som miniatyrbild-->
                     <span class = "program-title">{{ item.name }}</span>
-                    <span v-if = "isSelected(item)" class = "badge">Vald</span>
+                    <span v-if = "isSelected(key)" class = "badge">Vald</span>
                 </li>
             </ul>
         </div>
@@ -44,7 +44,7 @@
                     </div>
                     <div class="flip-card-back">
                       <div class="cardItem">
-                        <DiagramView @click.stop />
+                        <DiagramView v-bind:programID ="item.id" @click.stop />
                         <button @click.stop="flipCard(item.name)" class="flip-button">Visa programinformation</button>
                       </div>
                     </div>
@@ -65,7 +65,7 @@ import cardsDataSv from '../../server/data/program_card_sv.json'
 import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
 import { uiLabels, lang } from '@/language.js'
-import DiagramView from './DiagramView.vue';
+import DiagramView from '../components/DiagramView.vue'
 
 export default {
     name: 'ProgramCardView',
@@ -93,11 +93,11 @@ export default {
         }
     },
     methods: {
-        isSelected(card) {
-            return this.selectedCards.some((c) => c.name ===card.name)
+        isSelected(key) {
+            return this.selectedCards.some((c) => c.id === key)
         },
-        toggleCard(card){ //Om kortet redan valts, ta bort
-            if (this.isSelected(card)) {
+        toggleCard(card, key){ //Om kortet redan valts, ta bort
+            if (this.isSelected(key)) {
                 this.removeCard(card.name)
                 return
             }
@@ -105,7 +105,7 @@ export default {
             if (this.selectedCards.length >= 2) { //Om 2 kort redan visas byt ut älsta med nya om sådan väljs 
                 this.selectedCards.shift()
             }
-            this.selectedCards.push(card)
+            this.selectedCards.push({ ...card, id: key})
 
             if (this.selectedCards.length === 2) {
                 this.isOpen =false
@@ -335,6 +335,8 @@ export default {
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
+  overflow: hidden;
+
 }
 
 .flip-card-back {
