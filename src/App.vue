@@ -1,31 +1,42 @@
 <template>
-  <ResponsiveNav v-bind:hideNav="hideNav">
+  <div class="nav-spacer">
+    <ResponsiveNav v-bind:hideNav="hideNav" @click="hideNav = true">
 
-    <router-link to="/programcard/">
-      {{ uiLabels.toCards }}
+      <router-link to="/programcard/">
+        {{ uiLabels.toCards }}
+        </router-link>
+
+     <router-link to ="/lobby/">
+       {{ uiLabels.toChatWindow }}
+     </router-link>
+
+      <router-link to = "/programs/">
+       {{ uiLabels.toProgramOverview }}
       </router-link>
 
-    <router-link to ="/lobby/">
-      {{ uiLabels.toChatWindow }}
-    </router-link>
-
-    <router-link to = "/programs/">
-      {{ uiLabels.toProgramOverview }}
-    </router-link>
-
-    <router-link to="/adminChat/">
-      {{ uiLabels.adminView }}
-    </router-link>
-  </ResponsiveNav>
+      <router-link to="/adminChat/">
+       {{ uiLabels.adminView }}
+      </router-link>
+    </ResponsiveNav>
+  </div>
 
   <header class="uu-header">
-  <router-link to="/" class="logo">
+  <router-link to="/" class="logo" @click="hideNav = true">
     <img src="/img/uu_logo.jpg" alt="UU" />
   </router-link>
 
-  <button v-on:click="switchLanguage" class="languageButton">
-      {{ uiLabels.changeLanguage }}
+  <div class="header-action">
+    <button v-on:click="switchLanguage" class="languageButton">
+      <img src="/img/globe.svg" :alt="uiLabels.changeLanguage" :title="uiLabels.ChangeLanguage" class="globe-icon"/>
+      <span class="languagetext">{{ uiLabels.changeLanguage }} </span>  
     </button>
+
+    <button class="menuButton" @click="hideNav = !hideNav">
+    ☰ 
+    </button>
+  </div>
+
+
   </header>
 
   <RouterView />
@@ -35,9 +46,53 @@
 import { ref } from 'vue'
 import { RouterView, RouterLink } from 'vue-router'
 import ResponsiveNav from '@/components/ResponsiveNav.vue'
+import io from 'socket.io-client'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+
+const socket = io('localhost:3000')
 import { uiLabels, switchLanguage } from '@/language.js'
 
 const hideNav = ref(true)
+const desktopMediaQuery = window.matchMedia('(min-width: 50em)')
+
+watch(hideNav, (isHidden) => {
+  if (!isHidden) {
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+  } else {
+    document.body.style.overflow = ''
+    document.documentElement.style.overflow = ''
+  }
+})
+
+function handleScreenChange(e) {
+  if (e.matches) {
+    hideNav.value = true 
+  }
+}
+
+onMounted(() => {
+  socket.on('uiLabels', (labels) => {
+    uiLabels.value = labels
+  })
+  socket.emit('getUILabels', lang.value)
+
+  desktopMediaQuery.addEventListener('change', handleScreenChange)
+})
+
+onBeforeUnmount(() => {
+  desktopMediaQuery.removeEventListener('change', handleScreenChange)
+document.body.style.overflow = ''
+document.documentElement.style.overflow = ''
+})
+
+function switchLanguage() {
+  lang.value = lang.value === 'en' ? 'sv' : 'en'
+  localStorage.setItem('lang', lang.value)
+  socket.emit('getUILabels', lang.value)
+
+  window.dispatchEvent(new CustomEvent('language-changed', { detail: lang.value }))
+}
 </script>
 
 <style scoped>
@@ -68,24 +123,101 @@ const hideNav = ref(true)
     height:6rem;
     vertical-align: bottom;
     margin-right: 0.5rem; 
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
   }
 
   .languageButton {
-    width: 8rem;
+    background: transparent;
+    width: auto;
     height: 3rem;
+    padding: 0 0.75rem;
     display: flex;
-    align-self: flex-end;
     align-items: center;
     justify-content: center;
-    margin: 0 2rem 2rem 0;
+    gap: 0.5rem;
+    border-radius: 6px;
+    border: none;
+    transition: 0.15s;
   }
 
+  .languageButton:hover{
+  background-color: black;
+  color: white;
+  }
+
+  .languagetext {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .globe-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    object-fit: contain;
+    filter: invert(1);
+    transition: filter 0.15s ease;
+  }
+
+  .languageButton:hover .globe-icon {
+  filter: invert(0); 
+}
+
+  .header-action {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .menuButton {
+    display: none;
+    background: transparent;
+    font-size: 2.2rem;
+    height: 3rem;
+    width: 3rem;
+    padding: 0 1rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 10%;
+    border: none;
+    transition: 0.15s;
+  }
+
+  .menuButton:hover {
+    background-color: black;
+    color: white;
+  }
+
+  .nav-spacer {
+  height: 2em;
+  transition: height 0.15s ease-in-out;
+}
+
   @media screen and (max-width:50em) {
-  .logo {
+  
+    .languagetext {
+      display: none;
+    }
+
+    .languageButton {
+      width: 3rem;
+      padding: 0;
+    }
+
+    .logo {
     font-size: 5vw;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
+    }
+
+    .menuButton {
+     display: flex;
+    }
+
+    .nav-spacer {
+      height: 0; 
+    }
   }
 </style>
