@@ -309,3 +309,30 @@
   position: relative;
   z-index: 1;
 }
+
+
+/*Lösenord i admin inloggen*/
+.uu-password-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  margin: 0.35rem auto 0 auto;
+}
+
+.uu-password-wrapper .uu-input {
+  margin-top: 0;
+  padding-right: 3.5rem;
+}
+
+.uu-eye-button {
+  position: absolute;
+  right: 0.5rem;
+  top: 65%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.2rem;
+  line-height: 1;
+}

@@ -3,16 +3,19 @@
     <div class="uu-container">
       <div v-if="!isAuthenticated" class="uu-card">
         <h1>Admin Login</h1>
-        <div class="uu-form-group">
+        <div class="uu-password-wrapper">
           <label class="uu-label">
             Admin password:
             <input
-              type="password"
+              :type="showPassword ? 'text' : 'password'"
               class="uu-input"
               v-model="passwordInput"
               v-on:keyup.enter="checkPassword"
               placeholder="Password"
             >
+            <button type="button" class="uu-eye-button" @click="showPassword = !showPassword" :aria-label="showPassword ? 'Dölj lösenord' : 'Visa lösenord'">
+              {{ showPassword ? 'Dölj' : 'Visa' }}
+            </button>
           </label>
         </div>
         <button class="uu-btn" v-on:click="checkPassword">
@@ -157,8 +160,7 @@ export default {
       selectedRoomId: "",
       messagesByRoom: {},
       newMessage: "",
-
-
+      showPassword: false,
     }
   },
   created: function () {
