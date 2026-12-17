@@ -31,9 +31,9 @@ export default {
         BarDiagram
     },
     props: {
-        programId: {
+        programID: {
             type: String,
-            required: false
+            required: true
         }
     },
 
@@ -53,9 +53,8 @@ export default {
 
     computed: {
         selectedProgramID() {
-            const idFromProp = this.programId;
-            const idFromRoute = this.$route && this.$route.params ? this.$route.params.id : '';
-            return (idFromProp || idFromRoute || '').toUpperCase();
+            console.log("Mottaget program-ID:", this.programID);
+            return (this.programID || '').toUpperCase();
         },
 
         availableProfiles() {

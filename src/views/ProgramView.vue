@@ -221,6 +221,8 @@ export default {
     perspective: 5000px;
     cursor: pointer;
     transition: 0.25s ease;
+    position: relative;
+    z-index: 2;
 }
 
 .flip-card:hover {
