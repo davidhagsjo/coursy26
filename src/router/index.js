@@ -13,11 +13,6 @@ const router = createRouter({
       name: 'Start',
       component: StartView
     },
-      {
-      path: '/poll/:id',
-      name: 'PollView',
-      component: () => import('../views/PollView.vue')
-    },
     {
       path: '/lobby/',
       name: 'LobbyView',
@@ -27,11 +22,6 @@ const router = createRouter({
       path: '/adminChat/',
       name: 'ChatAdminView',
       component: () => import('../views/ChatAdminView.vue')
-    },
-    {
-      path: '/result/:id',
-      name: 'ResultView',
-      component: () => import('../views/ResultView.vue')
     },
     {
       path: '/programcard/',
