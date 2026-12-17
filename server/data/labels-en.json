@@ -25,5 +25,11 @@
 	"yourName": "Your name:",
 	"coursesPrograms": "Courses and programs",
 	"findYourEducation": "Find your education! Search among our courses and programs.",
-	"search": "Search"
+	"search": "Search",
+	"selectProfile": "Choose profile:",
+	"commonCourses": "Common courses only",
+	"coursesInProfile": "Courses within profile",
+	"thesisProject": "Degree Project",
+	"bachelorProject": "Bachelor Thesis",
+	"electiveCourses": "Elective Courses"
 }

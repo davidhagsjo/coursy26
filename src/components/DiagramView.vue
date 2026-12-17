@@ -33,7 +33,7 @@ export default {
     props: {
         programId: {
             type: String,
-            required: true
+            required: false
         }
     },
 
@@ -53,7 +53,9 @@ export default {
 
     computed: {
         selectedProgramID() {
-            return (this.programID || '').toUpperCase();
+            const idFromProp = this.programId;
+            const idFromRoute = this.$route && this.$route.params ? this.$route.params.id : '';
+            return (idFromProp || idFromRoute || '').toUpperCase();
         },
 
         availableProfiles() {
@@ -91,7 +93,6 @@ export default {
                         matchingProfilePeriods = [];
                     }
 
-                    //kollar om det är gemensam kurs eller om kursen ingår i inriktning
                     if (!isCommonCourse && matchingProfilePeriods.length === 0) {
                         return null;
                     }
@@ -103,8 +104,7 @@ export default {
                     } else {
                         relevantPeriods = periods.filter(sp => !sp.profile || sp.profile.trim() === '');
                     }
-
-                    //kollar valbara (mandatory false)
+                    
                     let isElective = false;
 
                     if (programInfo.mandatory === false) {
@@ -123,7 +123,7 @@ export default {
                         }
                     }
 
-                    let courseName = '';
+                    let subjectName = '';
                     let colorKey = '';
 
                     if (isElective) {
@@ -132,9 +132,9 @@ export default {
 
                             if (this.lang === 'en') {
                                 const translatedProfile = classificationsEn.profiles[this.selectedProfile] || this.selectedProfile;
-                                courseName = this.uiLabels.coursesInProfile +' '+ translatedProfile;
+                                subjectName = this.uiLabels.coursesInProfile +' '+ translatedProfile;
                             } else {
-                                courseName = this.uiLabels.coursesInProfile +' '+ this.selectedProfile;
+                                subjectName = this.uiLabels.coursesInProfile +' '+ this.selectedProfile;
                             }
                         } else {
                             return null;
@@ -145,12 +145,12 @@ export default {
 
                         if (this.lang === 'en') {
                             if (cleanedClassification && classificationsEn.classifications[cleanedClassification]) {
-                                courseName = classificationsEn.classifications[cleanedClassification];
+                                subjectName = classificationsEn.classifications[cleanedClassification];
                             } else {
-                                courseName = colorKey;
+                                subjectName = colorKey;
                             }
                         } else {
-                            courseName = colorKey;
+                            subjectName = colorKey;
                         }
                     }
 
@@ -173,7 +173,7 @@ export default {
                     return {
                         code,
                         colorKey: colorKey,
-                        name: courseName,
+                        name: subjectName,
                         courseTitle: title,
                         hp: info.credits
                     };

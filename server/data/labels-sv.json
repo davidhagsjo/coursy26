@@ -25,5 +25,11 @@
 	"yourName": "Ditt namn:",
 	"coursesPrograms": "Kurser och program",
 	"findYourEducation": "Hitta din utbildning! Sök bland våra kurser och program.",
-	"search": "Sök"
+	"search": "Sök",
+	"selectProfile": "Välj inriktning:",
+	"commonCourses": "Endast gemensamma kurser",
+	"coursesInProfile": "Kurser inom inriktning",
+	"thesisProject": "Examensarbete",
+	"bachelorProject": "Kandidatarbete",
+	"electiveCourses": "Valbara kurser"
 }
