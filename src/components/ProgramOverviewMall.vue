@@ -58,33 +58,18 @@
 }
 
 .card_header h1 {
-    position: absolute;
-    top: 0.3rem;
-    left: 2rem;
-    width: 100%;
-    margin: 0 auto;
-    text-align: left;
-    color: white;
-    font-family: 'Work Sans', sans-serif;
+    margin: 0;
     font-weight: 450;
     text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
-    font-size: 2rem;
-    
+    font-size: clamp(1rem, 5vw, 2rem);
 
 }
 
 .card_header h2 {
-    position: absolute;
-    top: 7rem;
-    left: 2rem;
-    width: 50rem;
-    margin: 0 auto;
-    text-align: left;
-    color: white;
-    font-family: 'Work Sans', sans-serif;
+    margin: 0.5rem 0 0 0;
     font-weight: normal;
     text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
-    font-size: 1.3rem;
+    font-size: clamp(0.85rem, 2.5vw, 1.3rem);
 
 }
 
