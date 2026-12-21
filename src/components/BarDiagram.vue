@@ -137,11 +137,23 @@ export default {
     height: 100%;
 }
 
+.barValue {
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.barTrack {
+    width: 100%;
+    flex-grow: 1;
+    display: flex;
+    align-items: flex-end;
+}
+
 .barFill {
     position: relative;
     width: 100%;
     border-radius: 0.5rem 0.5rem 0 0;
-    transition: height 0.4s ease;
     transition: 0.25s
 }
 
@@ -191,19 +203,6 @@ export default {
     margin: 0.3rem 0 0 0;
     padding-left: 1rem;
     text-align: left;
-}
-
-.barValue {
-    font-size: 0.8rem;
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-}
-
-.barTrack {
-    width: 100%;
-    flex-grow: 1;
-    display: flex;
-    align-items: flex-end;
 }
 
 .barLabel {
