@@ -16,13 +16,12 @@ export default {
 </script>
 <style scoped>
   nav {
-    background-color: var(--theme-bg-color);
+    background-color: var(--uu-dark-gray);
     width: 100%;
     position: sticky;
     left: 0;
     height: 2em;
     display: flex;
-    grid-template-columns: repeat(auto-fit, 12em);
   }
 
   nav ::v-slotted(a:first-child) {
@@ -30,7 +29,7 @@ export default {
   }
 
   nav ::v-slotted(a) {
-    color: var(--theme-fg-color);
+    color: var(--uu-white);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
     font-weight: bold;
@@ -44,7 +43,7 @@ export default {
 
   nav ::v-slotted(a.router-link-active) {
   background-color: white;
-  color: var(--theme-bg-color);            
+  color: var(--uu-dark-gray);            
 }
 
   nav ::v-slotted(a:hover) {
@@ -53,18 +52,15 @@ export default {
 
 @media screen and (max-width:50em) {
   nav {
-    border-top: 0.5px solid #ccc;
-    background-color: var(--theme-fg-color);
+    border-top: 0.5px solid var(--uu-light-gray);
+    background-color: var(--uu-white);
     position: absolute;
     height: calc(100dvh - 7rem);
     top: 7rem;
     left: 0;
     width:100%;
-    display: flex;
     flex-direction: column;
     gap: 2rem;
-    transform-origin: top;
-    transform: translateY(0);
     max-height: 100dvh;
     transition: max-height 0.25s ease-in-out;
     overflow: hidden;
@@ -72,7 +68,7 @@ export default {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   }
   nav ::v-slotted(a) {
-    color: var(--theme-bg-color);
+    color: var(--uu-dark-gray);
     justify-content: left;
     padding-left: 1em;
   }
@@ -84,7 +80,7 @@ export default {
 
   nav ::v-slotted(a:hover) {
     text-decoration: underline;
-    color: white;
+    color: var(--uu-light-gray);
   }
 
    nav ::v-slotted(a.router-link-active) {
