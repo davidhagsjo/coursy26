@@ -1,7 +1,29 @@
 <template>
     <div class="barDiagram">
         <header>
-            <h1>{{uiLabels.subjects}}</h1>
+            <h1>{{ uiLabels.subjects }}</h1>
+
+            <div v-if="program.availableProfiles && program.availableProfiles.length > 0" class="profile-selector">
+
+                <label for="profile">{{ uiLabels.selectProfile }}</label>
+
+                <div class="uu-dropdown">
+                    <button id="profile" type="button" class="uu-dropdown-button" v-bind:aria-expanded="dropdownOpen" v-on:click="dropdownOpen = !dropdownOpen">
+                        <span>{{ selectedProfileName }}</span>
+                        <span>▾</span>
+                    </button>
+
+                    <ul v-if="dropdownOpen" class="uu-dropdown-menu">
+                        <li v-on:click="selectProfile('')">
+                            {{ uiLabels.commonCourses }}
+                        </li>
+
+                        <li v-for="profile in program.availableProfiles" v-bind:key="profile.value" v-on:click="selectProfile(profile.value)">
+                            {{ profile.name }}
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </header>
 
         <div class="chartContainer" v-if="program.subjects && program.subjects.length">
@@ -49,6 +71,7 @@ import { uiLabels } from '@/language.js';
 
 export default {
     name: 'BarDiagram',
+    emits: ['profile-changed'],
     props: {
         program: {          //tar emot från BarDiagram i template DiagramView
             type: Object,
@@ -59,7 +82,8 @@ export default {
     data() {
         return{
             uiLabels,
-            expandedSubjects: {}
+            expandedSubjects: {},
+            dropdownOpen: false
         }
     },
 
@@ -72,7 +96,12 @@ export default {
         totalProgramHP() {
             if (this.program.id && this.program.id.endsWith('2Y')) return 300;
             return 180;
-        }
+        },
+        selectedProfileName() {
+            const profile = this.program.availableProfiles?.find(p => p.value === this.program.selectedProfile
+            );
+            return profile ? profile.name : this.uiLabels.commonCourses;
+        },
     },
     
     methods: {
@@ -137,11 +166,57 @@ export default {
 
         return courses.slice(0, 10);
         },
+
+        selectProfile(profile) {
+            this.$emit('profile-changed', profile);
+            this.dropdownOpen = false;
+        },
     }
 }
 </script>
 
 <style scoped>
+.uu-dropdown {
+    font-size: 0.9rem;
+    z-index: 3;
+}
+
+.uu-dropdown-button {
+    font-size: 0.9rem;
+}
+
+.uu-dropdown-button span:first-child {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.uu-dropdown-button span:last-child {
+    flex-shrink: 0;
+}
+
+.barDiagram header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 2rem;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-shrink: 0;
+}
+
+.barDiagram h1 {
+    margin: 0;
+}
+
+.profile-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 20rem;
+}
+
 .chartContainer {
     display: flex;
     align-items: flex-end;
@@ -170,7 +245,7 @@ export default {
     transform: scale(1.04);
     box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.5);
     cursor: pointer;
-    z-index: 20;
+    z-index: 1;
 }
 
 .tooltip {
@@ -186,7 +261,7 @@ export default {
     width: max-content;
     white-space: nowrap;
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    z-index: 10;
+    z-index: 2;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.2s ease;
@@ -197,11 +272,6 @@ export default {
     opacity: 1;
     visibility: visible;
 }
-
-/*.bar:nth-child(n+6) .tooltip {
-    left: auto;
-    right: 80%;
-}*/
 
 .tooltip ul {
     margin: 0.3rem 0 0 0;

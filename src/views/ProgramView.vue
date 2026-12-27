@@ -28,7 +28,7 @@
       <main>
         <div class="flip-card" v-on:click="flipCard" >
           <div class="flip-card-inner" v-bind:style="rotation">
-            <div class="flip-card-front" title="Klicka för att visa information om kurser">
+            <div class="flip-card-front" v-bind:title="uiLabels.flipTitleFront">
               <Card
                 v-for="(item, kod) in cards"
                 v-bind:key="kod"
@@ -38,7 +38,7 @@
             <div class="flip-card-back">
               <div class="cardItem">
                 <DiagramView v-bind:programID="$route.params.id" v-on:click.stop/> 
-                <button v-on:click.stop = "flipCard" class="flip-button" title = "Klicka för att visa programöversikt">
+                <button v-on:click.stop = "flipCard" class="flip-button" v-bind:title = "uiLabels.flipTitleBack">
                     x
                 </button>
               </div>
@@ -172,6 +172,7 @@ export default {
                 transition: "transform 0.6s"},
             isFlipped: false,
             isFlipping: false,
+            uiLabels,
             lang,
         }
     },
@@ -254,19 +255,19 @@ export default {
     height: 100%;
     transform: rotateY(180deg);
 }
-.flip-button {    /* utöka denna */ 
+.flip-button {
     position: absolute;
     top: 0.8rem;
     right: 0.8rem;
     z-index: 10;
     background: rgba(0, 0, 0, 0.65);
     color: white;
-     border: none;
-     border-radius: 6px;
-     padding: 0.35rem 0.7rem;
-     font-family: 'Work Sans', sans-serif;
-     font-size: 0.85rem;
-     cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 0.35rem 0.7rem;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
 .flip-button:hover {
