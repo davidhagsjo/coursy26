@@ -176,8 +176,8 @@ export default {
 .tooltip {
     position: absolute;
     top: 50%;
-    left: 100%;
-    transform: translateY(-50%);
+    left: 50%;
+    transform: translate(-50%);
     background-color: #222;
     color: #fff;
     padding: 0.6rem 0.8rem;
@@ -196,17 +196,12 @@ export default {
 .barFill:hover .tooltip {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(4px);
 }
 
-.bar:nth-child(n+6) .tooltip {
+/*.bar:nth-child(n+6) .tooltip {
     left: auto;
-    right: 100%;
-}
-
-.bar:nth-child(n+6) .barFill:hover .tooltip {
-    transform: translateY(-50%) translateX(-4px);
-}
+    right: 80%;
+}*/
 
 .tooltip ul {
     margin: 0.3rem 0 0 0;
