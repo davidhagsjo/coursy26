@@ -37,5 +37,8 @@
 	"welcomeJfrSida" : "Welcome to the comparison page for engineering programs at Uppsala University",
 	"explainTextJfrSida" : "Here you are able to choose two programs from the drop-down menu below and compare their cards side by side!",
 	"jfr" : "Choose programs",
-	"removeButton" : "x Remove"
+	"removeButton" : "x Remove",
+
+	"flipTitleFront" : "Click to show course information",
+	"flipTitleBack" : "Click to show program overview"
 }

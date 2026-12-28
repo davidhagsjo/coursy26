@@ -1,19 +1,8 @@
 <template>
     <div class="diagramView">
-        <div v-if="availableProfiles.length > 0" class="profile-selector">
-            <label for="profile">{{ uiLabels.selectProfile }}</label>
-            <select id="profile" v-model="selectedProfile">
-                <option value="">{{ uiLabels.commonCourses }}</option>
-                <option
-                    v-for="profile in availableProfiles"
-                    :key="profile"
-                    :value="profile"
-                >
-                    {{ getProfileName(profile) }}
-                </option>
-            </select>
-        </div>
-        <BarDiagram v-bind:program="selectedProgram"/>
+        <BarDiagram
+            v-bind:program="selectedProgram"
+            v-on:profile-changed="selectedProfile = $event"/>
     </div>
 </template>
 
@@ -231,7 +220,12 @@ export default {
             return {
                 id: this.selectedProgramID,
                 courses,
-                subjects
+                subjects,
+                selectedProfile: this.selectedProfile,
+                availableProfiles: this.availableProfiles.map(profile => ({
+                    value: profile,
+                    name: this.getProfileName(profile)
+                }))
             }
         }
     },

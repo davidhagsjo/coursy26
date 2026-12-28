@@ -26,9 +26,9 @@
       </aside>
   
       <main>
-        <div class="flip-card" v-on:click="flipCard" title="Klicka för att se information om kurser"> <!--Går även att skapa egen tooltip, men det är mer för utseendet-->
+        <div class="flip-card" v-on:click="flipCard" >
           <div class="flip-card-inner" v-bind:style="rotation">
-            <div class="flip-card-front">
+            <div class="flip-card-front" v-bind:title="uiLabels.flipTitleFront">
               <Card
                 v-for="(item, kod) in cards"
                 v-bind:key="kod"
@@ -37,10 +37,10 @@
             </div>
             <div class="flip-card-back">
               <div class="cardItem">
-                <DiagramView v-bind:programID="$route.params.id" v-on:click.stop/>
-                <button v-on:click.stop="flipCard" class="flip-button">
-                Visa programinformation
-                </button> 
+                <DiagramView v-bind:programID="$route.params.id" v-on:click.stop/> 
+                <button v-on:click.stop = "flipCard" class="flip-button" v-bind:title = "uiLabels.flipTitleBack">
+                    x
+                </button>
               </div>
             </div>
           </div>
@@ -172,6 +172,7 @@ export default {
                 transition: "transform 0.6s"},
             isFlipped: false,
             isFlipping: false,
+            uiLabels,
             lang,
         }
     },
@@ -225,8 +226,9 @@ export default {
     z-index: 2;
 }
 
-.flip-card:hover {
+.flip-card-front:hover {
   transform: scale(1.015);
+  transition: transform 0.25s ease;
 }
 
 .flip-card-inner {
@@ -252,6 +254,24 @@ export default {
     left: 0;
     height: 100%;
     transform: rotateY(180deg);
+}
+.flip-button {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.35rem 0.7rem;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.flip-button:hover {
+    background: rgba(0, 0, 0, 0.85)
 }
 
 

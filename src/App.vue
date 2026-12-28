@@ -123,6 +123,7 @@ onBeforeUnmount(() => {
     border-radius: 6px;
     border: none;
     transition: 0.15s;
+
   }
 
   .languageButton:hover{
@@ -131,6 +132,7 @@ onBeforeUnmount(() => {
   }
 
   .languagetext {
+    font-family: var(--uu-font);
     font-size: 1rem;
     white-space: nowrap;
   }
