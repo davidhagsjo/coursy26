@@ -22,7 +22,10 @@
 
   <header class="uu-header">
   <router-link to="/" class="logo" @click="hideNav = true">
-    <img src="/img/uu_logo.jpg" alt="UU" />
+    <picture>
+      <source srcset="https://www.uu.se/images/18.69a368361a0865e439a2d6da/1789461141019/uu-logo-white.svg" media="(prefers-color-scheme: dark)"/>
+      <img src="https://www.uu.se/images/18.17dda5f1791cdbd287d9b55/1622452923523/uu-logo-red.svg" alt="UU" />
+    </picture>
   </router-link>
 
   <div class="header-action">
@@ -87,29 +90,18 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-  header {
-    background-color: white;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 2em auto;
 
-  }
-
-  header.uu-header {
-  background-color: white;
+.uu-header {
+  background-color: var(--uu-white);
   width: 100%;
   box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 2.5rem;
-  border-bottom: 1px solid #dcdcdc;
+  border-bottom: 1px solid var(--uu-light-gray);
 }
-  .logo {
-    letter-spacing: 0.25em;
-    font-size: 4rem;
-    color: white;
-  }
+
   .logo img {
     height:6rem;
     vertical-align: bottom;
@@ -120,6 +112,7 @@ onBeforeUnmount(() => {
 
   .languageButton {
     background: transparent;
+    color: var(--uu-black);
     width: auto;
     height: 3rem;
     padding: 0 0.75rem;
@@ -133,8 +126,8 @@ onBeforeUnmount(() => {
   }
 
   .languageButton:hover{
-  background-color: black;
-  color: white;
+  background-color:var(--uu-black);
+  color: var(--uu-white);
   }
 
   .languagetext {
@@ -152,6 +145,17 @@ onBeforeUnmount(() => {
 
   .languageButton:hover .globe-icon {
   filter: invert(0); 
+}
+
+@media (prefers-color-scheme: dark) {
+  
+  .globe-icon {
+    filter: invert(0); 
+  }
+
+  .languageButton:hover .globe-icon {
+    filter: invert(1); 
+  }
 }
 
   .header-action {
@@ -176,8 +180,8 @@ onBeforeUnmount(() => {
   }
 
   .menuButton:hover {
-    background-color: black;
-    color: white;
+    background-color: var(--uu-black);;
+    color: var(--uu-white);
   }
 
   .nav-spacer {

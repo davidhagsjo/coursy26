@@ -59,6 +59,7 @@ export default {
   min-height: calc(100vh - 9rem);
   font-family: var(--uu-font);
   background:
+    linear-gradient(var(--uu-bg-overlay), var(--uu-bg-overlay)),
     url("/img/domkyrkan.jpg") top center / cover no-repeat;
 
   display: flex;

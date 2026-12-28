@@ -1,6 +1,6 @@
 <!-- Statisk sökprototyp baserad på projektets ProgramView. -->
 <template>
-  <div class="search-view">
+  <div class="search-view uu-seal-bg">
     
   
     <div class="container breadcrumbs">Uppsala universitet / Utbildning / Kurser och program</div>
@@ -106,11 +106,11 @@ export default {
 
 /* Grundinställningar – typografiska värden och färger från det bifogade UU-designsystemet 8.0.1. */
 .search-view {
-  --text: #4b4b4b;
-  --muted: #575757;
-  --line: #dfdfdf;
-  --surface: #f2f2f2;
-  background: #fff;
+  --text: var(--uu-dark-gray);
+  --muted: var(--uu-gray);
+  --line: var(--uu-light-gray);
+  --surface: var(--uu-light-gray);
+  background: var(--uu-white);
   color: var(--text);
   min-height: 100vh;
   width: 100%;
@@ -127,7 +127,7 @@ export default {
 }
 /* Universitetets grå sigill som en dekorativ bakgrund.
    Inbäddad SVG: inga nätverksanrop behövs. */
-.search-view::before {
+/*.search-view::before {
   content: "";
   position: fixed;
   bottom: 0;
@@ -138,12 +138,20 @@ export default {
   pointer-events: none;
   z-index: -1;
 }
+
+@media (prefers-color-scheme: dark) {
+  .search-view::before {
+    opacity: 0.07;
+  }
+}
+
 @media (max-width: 991px) {
   .search-view::before {
     position: absolute;
     bottom: 0;
   }
-}
+} */
+
 .search-view, .search-view * { box-sizing: border-box; }
 h1, h2, h3 { line-height: 1.5; color: var(--text); font-weight: 500; }
 h1 { font-size: 2rem; margin: 0 0 .75rem; padding-bottom: .25rem; letter-spacing: .025rem; }
@@ -173,10 +181,10 @@ ul { padding-left: 26px; }
 @media (min-width: 1400px) { .container { max-width: 1320px; } }
 
 /* Sidhuvud */
-.top-bar { background: #585858; color: #fff; font-size: 13px; }
+.top-bar { background: var(--uu-gray); color: var(--uu-white); font-size: 13px; }
 .top-bar .container { display: flex; padding-left: 12px; align-items: center; gap: 0; }
 .top-bar span { display: block; padding: 5px 16px; }
-.top-bar .current-site { background: #fff; color: #555; }
+.top-bar .current-site { background: var(--uu-white); color: var(--uu-gray); }
 .header-inner { min-height: 130px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; }
 .brand { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; }
 .brand-symbol {
@@ -200,9 +208,9 @@ ul { padding-left: 26px; }
 .side-menu .subitem { padding-left: 32px; }
 .side-menu .active { background: var(--surface); font-weight: bold; }
 .side-menu .menu-heading { position: relative; display: flex; align-items: center; justify-content: space-between; padding-right: 60px; }
-.menu-arrow { position: absolute; right: 0; top: 0; bottom: 0; width: 50px; display: grid; place-items: center; border-left: 1px solid var(--line); color: #222; font-size: 18px; background: white; }
+.menu-arrow { position: absolute; right: 0; top: 0; bottom: 0; width: 50px; display: grid; place-items: center; border-left: 1px solid var(--line); color: var(--uu-black); font-size: 18px; background: var(--uu-white); }
 .credits { font-size: 1.5rem; font-weight: normal; color: var(--muted); white-space: nowrap; }
-.hero-image { width: 100%; aspect-ratio: 2.334; display: block; object-fit: cover; background: #eee; }
+.hero-image { width: 100%; aspect-ratio: 2.334; display: block; object-fit: cover; background: var(--uu-light-gray); }
 .intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 8px; margin: 20px 0 30px; font-size: 1.3rem; line-height: 1.5; }
 
 /* Textkolumn + innehållsförteckning */
@@ -214,30 +222,30 @@ ul { padding-left: 26px; }
 .contents { padding: 0 0 0 0; position: sticky; top: 1rem; }
 .contents h2 { font-size: 1.1rem; font-weight: 500; margin: 4px 0 14px; }
 .contents li { padding: 12px 16px 12px 22px; font-size: 13px; border-left: 3px solid transparent; }
-.contents li:first-child { border-left-color: #777; }
+.contents li:first-child { border-left-color: var(--uu-gray); }
 
 /* Anmälan – helt statiska flikar */
 .admission-tabs { display: flex; gap: 0; align-items: flex-end; }
 .admission-tabs span { display: block; padding: 11px 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px 5px 0 0; }
-.admission-tabs .selected { color: #333; background: #fff; border-bottom-color: #fff; position: relative; z-index: 1; }
+.admission-tabs .selected { color: var(--uu-black); background: var(--uu-white); border-bottom-color: var(--uu-white); position: relative; z-index: 1; }
 .admission-box { margin-top: -1px; border: 1px solid var(--line); padding: 18px 19px; }
 .static-row { display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: var(--surface); border: 1px solid var(--line); }
-.static-row .arrow { color: #333; font-size: 18px; font-weight: bold; }
+.static-row .arrow { color: var(--uu-black); font-size: 18px; font-weight: bold; }
 .plan-row { font-size: 22px; justify-content: space-between; margin-bottom: 12px; }
 
 /* Statistik, kontakt och sidfot */
-.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: #f5f5f5; border: 1px solid var(--line); padding: 18px 5px; text-align: center; gap: 4px; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--uu-white); border: 1px solid var(--line); padding: 18px 5px; text-align: center; gap: 4px; }
 .stat strong { font-size: 21px; display: block; color: #333; }
 .stat small { color: var(--muted); line-height: 1.25; display: block; }
-.contact-card { background: #f3f3f3; padding: 20px; border: 1px solid var(--line); }
+.contact-card { background: var(--uu-light-gray); padding: 20px; border: 1px solid var(--line); }
 .extra-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0 48px; }
-.extra-cards article { background: #f3f3f3; border: 1px solid var(--line); padding: 20px; }
+.extra-cards article { background: var(--uu-light-gray); border: 1px solid var(--line); padding: 20px; }
 .extra-cards h3 { margin-top: 0; }
-footer { background: #ededed; border-top: 1px solid #ddd; color: #454545; padding: 34px 0; margin-top: 32px; }
+footer { background: var(--uu-light-gray); border-top: 1px solid var(--uu-gray); color: var(--uu-black); padding: 34px 0; margin-top: 32px; }
 .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 footer h3 { margin-top: 0; }
 footer p { font-size: 14px; }
-.notice { margin-top: 24px; padding-top: 16px; border-top: 1px solid #ccc; font-size: 12px; }
+.notice { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--uu-light-gray); font-size: 12px; }
 
 /* Responsiv layout */
 @media (max-width: 991px) {
@@ -275,15 +283,15 @@ footer p { font-size: 14px; }
   flex-grow: 1;
   padding: 0.8rem 1.25rem 0.8rem 2.75rem;
   width: 100%; 
-border:1px solid #999;border-radius:0;min-width:0;width:auto;color:var(--text);line-height:1.5;}
-.search-button{background:#333;color:#fff;border:1px solid #333;border-radius:0 4px 4px 0;padding:.45rem .8rem;letter-spacing:.05em;text-transform:uppercase;margin-left:-.2rem;z-index:2;}
+border:1px solid var(--uu-light-gray);border-radius:0;min-width:0;width:auto;color:var(--text);line-height:1.5;}
+.search-button{background:var(--uu-black);color:var(--uu-white);border:1px solid var(--uu-black);border-radius:0 4px 4px 0;padding:.45rem .8rem;letter-spacing:.05em;text-transform:uppercase;margin-left:-.2rem;z-index:2;}
 .filter-container{display:grid;gap:.25em;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;margin:1.25rem 0;}
 @media(min-width:768px){.filter-container{grid-template-columns:repeat(5,minmax(0,1fr));}}
-.filter-button,.more-filters{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem .8rem;font-size:1rem;line-height:1.5;letter-spacing:.05em;border:3px solid #e5e5e5;border-radius:4px;text-align:center;background:#e5e5e5;color:#333;min-width:0;overflow-wrap:anywhere;}
+.filter-button,.more-filters{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem .8rem;font-size:1rem;line-height:1.5;letter-spacing:.05em;border:3px solid var(--uu-light-gray);border-radius:4px;text-align:center;background:var(--uu-light-gray);color:var(--uu-black);min-width:0;overflow-wrap:anywhere;}
 .more-filters{background:transparent;border-color:transparent;color:var(--text);}
-.filter-button:hover,.more-filters:hover,.search-button:hover{background:#595959;border-color:#595959;color:#fff;}
+.filter-button:hover,.more-filters:hover,.search-button:hover{background:var(--uu-gray);border-color:var(--uu-gray);color:var(--uu-white);}
 .additional-links{margin-top:1.5rem;}
-.last-updated{border-top:1px solid #e5e5e5;margin:3em 0 0;padding:2em 0 0;text-align:center;font-size:.875rem;}
+.last-updated{border-top:1px solid var(--uu-light-gray);margin:3em 0 0;padding:2em 0 0;text-align:center;font-size:.875rem;}
 
 .search-content .intro { border: 0; padding: 0; margin: 0 0 1rem; font-size: 1rem; }
 .search-content button, .search-content input { font: inherit; }

@@ -16,7 +16,7 @@ export default {
 </script>
 <style scoped>
   nav {
-    background-color: var(--uu-dark-gray);
+    background-color: var(--uu-nav-bar);
     width: 100%;
     position: sticky;
     left: 0;
@@ -29,7 +29,7 @@ export default {
   }
 
   nav ::v-slotted(a) {
-    color: var(--uu-white);
+    color: var(--uu-nav-text);
     font-size: 0.8rem;
     letter-spacing: 0.1em;
     font-weight: bold;
@@ -42,7 +42,7 @@ export default {
   }
 
   nav ::v-slotted(a.router-link-active) {
-  background-color: white;
+  background-color: var(--uu-white);
   color: var(--uu-dark-gray);            
 }
 

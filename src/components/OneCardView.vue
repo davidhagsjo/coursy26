@@ -75,7 +75,7 @@ export default {
 .cardItem {
     padding: 0rem;
     margin: 0 20px 20px 20px;
-    background-color: rgba(229, 227, 227, 0.754);
+    background-color: var(--uu-card-bg);
     width: 100%;
     height: 35rem;
     border-radius: 10px;
@@ -189,6 +189,12 @@ header img {
     display: block;
     border-radius: 10px 10px 0 0;
 
+}
+
+@media (prefers-color-scheme: dark) {
+    .icon {
+        filter: brightness(0) invert(1);
+    }
 }
 
 
