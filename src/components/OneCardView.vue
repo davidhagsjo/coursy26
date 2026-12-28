@@ -42,13 +42,11 @@
         <p>{{card.career}}</p>
         </div>
     </div>
-
-
 </div>
-    <div class = "requirements">
+    <!--<div class = "requirements">
         <h4> {{ card.requirements_title }}</h4>
         <p>{{card.requirements}}</p>
-    </div>
+    </div>-->
 </div>
 
 </template>
@@ -74,18 +72,16 @@ export default {
 <style>
 .cardItem {
     padding: 0rem;
-    margin: 0 20px 20px 20px;
+    margin: 0rem 1.25rem 1.25rem 1.25rem;
     background-color: var(--uu-card-bg);
     width: 100%;
     height: 35rem;
-    border-radius: 10px;
-    box-shadow: 5px 5px #00000026; 
+    border-radius: 0.625rem;
+    box-shadow: 0.25rem 0.25rem 0.25rem #00000030; 
 }
 </style>
 
 <style scoped>
-
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 .cardContent {
     display: grid;
@@ -96,9 +92,8 @@ export default {
     margin-left: 4rem;
     margin-right: 4rem;
     text-align: left;
-    font-family: 'Work Sans', sans-serif;
+    font-family: var(--uu-font);
 }
-
 
 .infoRow {
     display: flex;
@@ -129,7 +124,6 @@ export default {
 .infoTitle {
     font-size: 1.1rem;
     width: 100%;
-    font-family: 'Work Sans', sans-serif;
     margin: 0 0 0.2rem 0;
 }
 
@@ -150,7 +144,7 @@ header{
     position: relative;
     width: 100%;
     background-color: #000;
-    border-radius: 10px 10px 0 0;
+    border-radius: 0.625rem 0.625rem 0 0;
 
 }
 header h1 {
@@ -161,10 +155,8 @@ header h1 {
     margin: 0 auto;
     text-align: left;
     color: white;
-    font-family: 'Work Sans', sans-serif;
     font-weight: 450;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-
+    text-shadow: 0.0625rem 0.0625rem 0.125rem rgba(0, 0, 0, 0.5);
 }
 
 header h2 {
@@ -175,19 +167,16 @@ header h2 {
     margin: 0 auto;
     text-align: left;
     color: white;
-    font-family: 'Work Sans', sans-serif;
     font-weight: normal;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-
+    text-shadow: 0.0625rem 0.0625rem 0.125rem rgba(0, 0, 0, 0.5);
 }
-
 
 header img {
     display: block;
     width: 100%;
     opacity: 0.7;
     display: block;
-    border-radius: 10px 10px 0 0;
+    border-radius: 0.625rem 0.625rem 0 0;
 
 }
 
@@ -196,8 +185,5 @@ header img {
         filter: brightness(0) invert(1);
     }
 }
-
-
-
 
 </style>

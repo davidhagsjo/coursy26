@@ -2,7 +2,6 @@
 <template>
   <div class="search-view uu-seal-bg">
     
-  
     <div class="container breadcrumbs">Uppsala universitet / Utbildning / Kurser och program</div>
   
     <div class="container page-layout">
@@ -25,20 +24,24 @@
         </ul>
       </aside>
   
-
-
       <main class="search-content">
         <h1>{{ uiLabels.coursesPrograms }}</h1>
-         <p class="intro">{{ uiLabels.findYourEducation }}</p>
-         <form class="search-form" @submit.prevent><input type="search" aria-label="Ange sökord"><button class="search-button">{{ uiLabels.search }}</button></form>
+        <p class="intro">{{ uiLabels.findYourEducation }}</p>
+        <form class="search-form" @submit.prevent>
+          <input type="search" aria-label="Ange sökord">
+            <button class="search-button">
+              {{ uiLabels.search }}
+          </button>
+        </form>
         
-<div class = "program-column">
-  <ProgramOverviewMall
-    v-for = "(item, kod) in allPrograms"
-    :key = "kod"
-    :program = "item"
-    @click= "$router.push(`/program/${kod}`)"/>
-</div>
+        <div class="program-column">
+          <ProgramOverviewMall
+            v-for="(item, kod) in allPrograms"
+            :key="kod"
+            :program="item"
+            @click="$router.push(`/program/${kod}`)"/>
+        </div>
+
         <section class="search">
           <div class="filter-container">
             <button type="button" class="filter-button" v-for="filter in filters" :key="filter">{{ filter }}<span class="arrow"></span></button>
@@ -101,9 +104,6 @@ export default {
 </script>
 
 <style scoped>
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@100..900&display=swap');
-
-
 /* Grundinställningar – typografiska värden och färger från det bifogade UU-designsystemet 8.0.1. */
 .search-view {
   --text: var(--uu-dark-gray);
@@ -116,7 +116,7 @@ export default {
   width: 100%;
   max-width: none;
   min-width: 0;
-  font-family: "Work Sans STS", "Work Sans", Arial, sans-serif;
+  font-family: var(--uu-font);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;

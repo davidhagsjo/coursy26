@@ -1,5 +1,5 @@
  <template>
-    <div class = "compare-page uu-seal-bg">
+    <div class="compare-page uu-seal-bg">
 
 <!-- ytan som visas då man valt program att jämföra-->
         <template v-if= "selectedCards.length === 0">
@@ -124,11 +124,8 @@ export default {
 
 <style scoped>
 
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-
-
 .compare-page {
-    font-family: 'Work Sans', sans-serif;
+    font-family: var(--uu-font);
     padding-top: 1.5rem;
     min-height: 100vh;
     position: relative;
@@ -153,7 +150,7 @@ export default {
     background-color: var(--uu-light-gray);
     border: 1px solid;
     border-radius: 8px;
-    font-family: 'Work Sans', sans-serif;
+    font-family: var(--uu-font);
     font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
@@ -235,8 +232,6 @@ export default {
     height: 35rem;
     border-radius: 10px;
     box-shadow: 5px 5px #00000026; 
-   
-
 }
 .card-slot {
     position: relative;
@@ -248,12 +243,11 @@ export default {
     z-index: 10;
     background: rgba(0, 0, 0, 0.65);
     color: white;
-     border: none;
-     border-radius: 6px;
-     padding: 0.35rem 0.7rem;
-     font-family: 'Work Sans', sans-serif;
-     font-size: 0.85rem;
-     cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+    cursor: pointer;
 }
 
 .remove-button:hover {

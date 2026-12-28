@@ -27,7 +27,7 @@
         </header>
 
         <div class="chartContainer" v-if="program.subjects && program.subjects.length">
-            <div v-for="subject in program.subjects" :key="subject.name" class="bar">
+            <div v-for="(subject, index) in program.subjects" :key="subject.name" class="bar">
                 
                 <span class="barValue">{{ getPercentage(subject.totalHP) }} %</span>
 
@@ -59,7 +59,18 @@
                     </div>
                 </div>
 
-                <span class="barLabel">{{ subject.name }}</span>
+                <span class="barLabel">{{ index + 1 }}</span>
+
+            </div>
+        </div>
+        <div class="legend">
+            <div v-for="(subject, index) in program.subjects" :key="subject.name" class="legendItem">
+
+                <span class="legendColor" :style="{ backgroundColor: getBarColor(subject.colorKey) }">
+                    {{ index + 1 }}
+                </span>
+
+                <span>{{ subject.name }}</span>
 
             </div>
         </div>
@@ -202,7 +213,7 @@ export default {
     align-items: center;
     padding-inline: 2rem;
     gap: 1rem;
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     flex-shrink: 0;
 }
 
@@ -221,8 +232,8 @@ export default {
     display: flex;
     align-items: flex-end;
     gap: 0.4rem;
-    height: 25rem;
-    padding: 2rem;
+    height: 18rem;
+    padding: 1rem 2rem 1rem 2rem;
 }
 
 .bar {
@@ -293,12 +304,10 @@ export default {
 }
 
 .barLabel {
-    margin-top: 1.4rem;
+    margin-top: 0.5rem;
     font-size: 0.8rem;
+    font-weight: bold;
     text-align: center;
-    word-break: break-word;
-    height: 2rem;
-    transform: rotate(-45deg);
 }
 
 .courseLink {
@@ -325,4 +334,29 @@ export default {
     text-decoration: underline;
 }
 
+.legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem 1rem;
+    padding-inline: 2rem;
+}
+
+.legendItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.legendColor {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 2px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
 </style>
