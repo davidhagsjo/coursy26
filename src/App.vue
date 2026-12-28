@@ -179,6 +179,7 @@ onBeforeUnmount(() => {
     border-radius: 10%;
     border: none;
     transition: 0.15s;
+    color: var(--uu-black);
   }
 
   .menuButton:hover {
