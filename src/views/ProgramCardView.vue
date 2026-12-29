@@ -43,6 +43,56 @@
                 <!--Jag tar den hårdkodade texten från ProgramView till att börja med.-->
                 <div class="program-info">
                     <p class="intro">Hur förändrar ny teknik vårt samhälle? På STS kombinerar du ingenjörsvetenskap med kunskap om människor, miljö och samhällsutveckling för att förstå och utveckla framtidens tekniska system.</p>
+                    
+                    <section class="program-section">
+                        <h2>Om programmet</h2>
+                        <p>Utbildningen kombinerar tre ämnesområden:</p>
+                        <ul><li>Humaniora och samhällsvetenskap</li><li>Ingenjörsvetenskap</li><li>Teknisk specialisering</li></ul>
+                        <p>Studierna omfattar bland annat matematiska modeller, filosofi, samhällsgeografi och maskininlärning. Du kan fördjupa dig inom informationsteknik och AI eller tekniska system för exempelvis energi och infrastruktur.</p>
+                        <p>En viktig del av utbildningen är att analysera hur teknik och samhälle påverkar varandra, med hänsyn till ekonomiska, kulturella och miljömässiga förutsättningar.</p>
+                    </section>
+  
+                    <section class="program-section">
+                        <h2>Karriär och framtid</h2>
+                        <p>Efter utbildningen kan du arbeta med exempelvis IT, energi, samhällsbyggnad, finans eller infrastruktur. Konsultarbete och projektledning är vanliga karriärvägar. Utbildningen kan även vara en grund för företagande eller forskning.</p>
+                    </section>
+  
+                    <section class="program-section">
+                        <h2>Programöversikt</h2>
+                        <p>Under utbildningens fem år varvas teori med projekt, ofta tillsammans med företag. Ett tekniskt projekt genomförs under årskurs tre. Under det fjärde året ingår en uppsats i ett samhällsvetenskapligt eller humanistiskt ämne, och i årskurs fem avslutas programmet med ett tekniskt examensarbete.</p>
+                        <h3>Kurser inom programmet</h3>
+                        <p class="static-row">Studieplan och ämnesöversikt</p>
+                        <h3>Studera utomlands</h3>
+                        <p>Det finns möjligheter att förlägga en del av studierna vid ett utländskt universitet och läsa både tekniska och samhällsvetenskapliga ämnen.</p>
+                    </section>
+  
+                    <section class="program-section">
+                        <h2>Om undervisningen</h2>
+                        <p>Föreläsningar, seminarier, laborationer och fallstudier kombineras med grupparbeten. Genom projekt utvecklar du förmågan att samarbeta, analysera problem och presentera resultat.</p>
+                    </section>
+  
+                    <section class="program-section">
+                        <h2>Examen</h2>
+                        <p>Civilingenjörsexamen (Master of Science in Engineering).</p>
+                    </section>
+  
+                    <section class="program-section">
+                        <h2 class="static-row plan-row">Utbildningsplan <span class="arrow">⌄</span></h2>
+                        <h2 class="static-row plan-row">Studieplan <span class="arrow">⌄</span></h2>
+                    </section>
+  
+                    <section class="program-section">
+                        <h2>Tidigare antagningspoäng</h2>
+                        <h3>Hösten 2026 · Uppsala, campus</h3>
+                        <div class="stats">
+                            <div class="stat"><strong>20,72</strong><small>BI</small></div>
+                            <div class="stat"><strong>20,85</strong><small>BII</small></div>
+                            <div class="stat"><strong>1,65</strong><small>HP</small></div>
+                            <div class="stat"><strong>–</strong><small>BF</small></div>
+                            <div class="stat"><strong>86</strong><small>Antal antagna</small></div>
+                        </div>
+                        <p class="static-row">Fler terminer och förklaringar till statistiken</p>
+                    </section>
                 </div>
             </div>
         </div>
@@ -227,6 +277,9 @@ export default {
 }
 .card-slot {
     position: relative;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
 }
 .remove-button {    /* utöka denna */ 
     position: absolute;
@@ -337,5 +390,42 @@ export default {
     order: 3;
 }
 
+.program-info {
+    text-align: left;
+}
 .intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 8px; margin: 20px 0 30px; font-size: 1.3rem; line-height: 1.5; }
+
+/* Textkolumn + innehållsförteckning */
+/* Originalets inre Sitevision-grid: 8/12 + 4/12 kolumner. */
+.content-layout { display: grid; grid-template-columns: minmax(0, 66.0819%) minmax(0, 1fr); gap: 1.7544%; align-items: start; }
+.program-content { min-width: 0; }
+.program-section { margin: 0 0 32px; }
+.program-section li { padding-bottom: 4px; }
+.contents { padding: 0 0 0 0; position: sticky; top: 1rem; }
+.contents h2 { font-size: 1.1rem; font-weight: 500; margin: 4px 0 14px; }
+.contents li { padding: 12px 16px 12px 22px; font-size: 13px; border-left: 3px solid transparent; }
+.contents li:first-child { border-left-color: var(--uu-gray); }
+
+/* Anmälan – helt statiska flikar */
+.admission-tabs { display: flex; gap: 0; align-items: flex-end; }
+.admission-tabs span { display: block; padding: 11px 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px 5px 0 0; }
+.admission-tabs .selected { color: var(--uu-black); background: var(--uu-white); border-bottom-color: var(--uu-white); position: relative; z-index: 1; }
+.admission-box { margin-top: -1px; border: 1px solid var(--line); padding: 18px 19px; }
+.static-row { display: flex; gap: 14px; align-items: center; padding: 12px 18px; background: var(--surface); border: 1px solid var(--line); }
+.static-row .arrow { color: var(--uu-black); font-size: 18px; font-weight: bold; }
+.plan-row { font-size: 22px; justify-content: space-between; margin-bottom: 12px; }
+
+/* Statistik, kontakt och sidfot */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--uu-light-gray); border: 1px solid var(--line); padding: 18px 5px; text-align: center; gap: 4px; }
+.stat strong { font-size: 21px; display: block; color: var(--uu-black); }
+.stat small { color: var(--muted); line-height: 1.25; display: block; }
+.contact-card { background: var(--uu-light-gray); padding: 20px; border: 1px solid var(--line); }
+.extra-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0 48px; }
+.extra-cards article { background: var(--uu-light-gray); border: 1px solid var(--line); padding: 20px; }
+.extra-cards h3 { margin-top: 0; }
+footer { background: var(--uu-light-gray); border-top: 1px solid var(--uu-light-gray); color: var(--uu-dark-gray); padding: 34px 0; margin-top: 32px; }
+.footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+footer h3 { margin-top: 0; }
+footer p { font-size: 14px; }
+.notice { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--uu-light-gray); font-size: 12px; }
 </style>
