@@ -40,6 +40,9 @@
                 <div class="cardItem">
                     <DiagramView v-bind:programID ="item.id" @click.stop />
                 </div>
+                <div class="program-info">
+                    
+                </div>
             </div>
         </div>
     </div>
@@ -216,7 +219,7 @@ export default {
     margin: 0;
     background-color: var(--uu-light-gray);
     width: 100%;
-    height: 35rem;
+    height: auto;
     border-radius: 10px;
     box-shadow: 5px 5px #00000026; 
 }
@@ -292,5 +295,43 @@ export default {
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
     font-size: 1.3rem;
 
+}
+
+.compare-page :deep(.chartContainer) {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto
+}
+
+.compare-page :deep(.barFill) {
+    height: 100%;
+    width: var(--bar-size);
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.compare-page :deep(.bar) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.compare-page :deep(.barTrack) {
+    order: 2;
+    height: 2rem;
+    width: auto;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+}
+
+.compare-page :deep(.barLabel) {
+    order: 1;
+    text-align: right;
+    white-space: nowrap;
+    flex: 0 0 1rem;
+}
+
+.compare-page :deep(.barValue) {
+    order: 3;
 }
 </style>

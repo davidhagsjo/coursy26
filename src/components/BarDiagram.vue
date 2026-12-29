@@ -32,7 +32,7 @@
                 <span class="barValue">{{ getPercentage(subject.totalHP) }} %</span>
 
                 <div class="barTrack">
-                    <div class="barFill" :style="{height: getBarHeight(subject.totalHP),
+                    <div class="barFill" :style="{'--bar-size': getBarHeight(subject.totalHP), //--bar-size egen variabel för höjden för att kunna lägga staplarna ned i programcardview
                         backgroundColor: getBarColor(subject.colorKey)
                     }">
                         <div class="tooltip">
@@ -247,6 +247,7 @@ export default {
 .barFill {
     position: relative;
     width: 100%;
+    height: var(--bar-size);
     border-radius: 0.5rem 0.5rem 0 0;
     transition: height 0.4s ease;
     transition: 0.25s
