@@ -37,25 +37,12 @@
                 <button class = "remove-button" @click.stop = "removeCard(item.name)" title = "Ta bort från jämförelse">
                     x
                 </button>
-                <div class="flip-card" @click="flipCard(item.name)">
-                  <div class="flip-card-inner" :style="{ transform: flippedCards[item.name] ? 'rotateY(180deg)' : 'rotateY(0deg)' }">
-                    <div class="flip-card-front">
-                      <Card :card="item" />
-                    </div>
-                    <div class="flip-card-back">
-                      <div class="cardItem">
-                        <DiagramView v-bind:programID ="item.id" @click.stop />
-                        <button @click.stop="flipCard(item.name)" class="flip-button">Visa programinformation</button>
-                      </div>
-                    </div>
-                  </div>
+                <div class="cardItem">
+                    <DiagramView v-bind:programID ="item.id" @click.stop />
                 </div>
-            </div> 
+            </div>
         </div>
-
     </div>
-
-
 </template>
 
 
