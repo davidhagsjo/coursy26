@@ -264,9 +264,6 @@ export default {
     margin-top: 0.1rem;
 }
 
-
-
-
 .Card-Grid :deep(header h1) {
     position: absolute;
     top: 1.1rem;
@@ -296,42 +293,4 @@ export default {
     font-size: 1.3rem;
 
 }
-
-/*Flippa korten*/
-
-.flip-card {
-  width: 100%;
-  height: 35rem;
-  perspective: 5000px;
-  cursor: pointer;
-}
-
-.flip-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.6s;
-  transform-style: preserve-3d;
-}
-
-.flip-card-front,
-.flip-card-back {
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  overflow: hidden;
-
-}
-
-.flip-card-back {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform: rotateY(180deg);
-}
-
-
-
-
-
 </style>
