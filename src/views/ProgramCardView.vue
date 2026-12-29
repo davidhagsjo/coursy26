@@ -448,4 +448,22 @@ footer { background: var(--uu-light-gray); border-top: 1px solid var(--uu-light-
 footer h3 { margin-top: 0; }
 footer p { font-size: 14px; }
 .notice { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--uu-light-gray); font-size: 12px; }
+
+/* Responsiv layout */
+@media (max-width: 991px) {
+  .page-layout { display: block; }
+  .side-menu { display: none; }
+}
+@media (max-width: 767px) {
+  .content-layout { grid-template-columns: 1fr; gap: 20px; }
+  .contents { position: static; grid-row: 1; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .contents ul { columns: 2; }
+}
+@media (max-width: 650px) {
+  h1 { font-size: 25px; }
+  h2 { font-size: 21px; }
+  .intro { font-size: 16px; }
+  .extra-cards, .footer-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
 </style>
