@@ -40,8 +40,9 @@
                 <div class="cardItem">
                     <DiagramView v-bind:programID ="item.id" @click.stop />
                 </div>
+                <!--Jag tar den hårdkodade texten från ProgramView till att börja med.-->
                 <div class="program-info">
-                    
+                    <p class="intro">Hur förändrar ny teknik vårt samhälle? På STS kombinerar du ingenjörsvetenskap med kunskap om människor, miljö och samhällsutveckling för att förstå och utveckla framtidens tekniska system.</p>
                 </div>
             </div>
         </div>
@@ -56,6 +57,7 @@ import cardsDataEn from '../../server/data/program_card_en.json'
 import Card from '../components/OneCardView.vue'
 import { uiLabels, lang } from '@/language.js'
 import DiagramView from '../components/DiagramView.vue';
+import programInfo from '../views/ProgramView.vue';
 
 export default {
     name: 'ProgramCardView',
@@ -334,4 +336,6 @@ export default {
 .compare-page :deep(.barValue) {
     order: 3;
 }
+
+.intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 8px; margin: 20px 0 30px; font-size: 1.3rem; line-height: 1.5; }
 </style>
