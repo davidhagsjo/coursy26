@@ -60,8 +60,6 @@
                     <section class="program-section">
                         <h2>Programöversikt</h2>
                         <p>Under utbildningens fem år varvas teori med projekt, ofta tillsammans med företag. Ett tekniskt projekt genomförs under årskurs tre. Under det fjärde året ingår en uppsats i ett samhällsvetenskapligt eller humanistiskt ämne, och i årskurs fem avslutas programmet med ett tekniskt examensarbete.</p>
-                        <h3>Kurser inom programmet</h3>
-                        <p class="static-row">Studieplan och ämnesöversikt</p>
                         <h3>Studera utomlands</h3>
                         <p>Det finns möjligheter att förlägga en del av studierna vid ett utländskt universitet och läsa både tekniska och samhällsvetenskapliga ämnen.</p>
                     </section>
@@ -74,11 +72,6 @@
                     <section class="program-section">
                         <h2>Examen</h2>
                         <p>Civilingenjörsexamen (Master of Science in Engineering).</p>
-                    </section>
-  
-                    <section class="program-section">
-                        <h2 class="static-row plan-row">Utbildningsplan <span class="arrow">⌄</span></h2>
-                        <h2 class="static-row plan-row">Studieplan <span class="arrow">⌄</span></h2>
                     </section>
   
                     <section class="program-section">
@@ -394,6 +387,33 @@ export default {
     text-align: left;
 }
 .intro { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 8px; margin: 20px 0 30px; font-size: 1.3rem; line-height: 1.5; }
+
+/* Grundinställningar – typografiska värden och färger från det bifogade UU-designsystemet 8.0.1. */
+.program-view {
+  --text: var(--uu-dark-gray);
+  --muted: var(--uu-gray);
+  --line: var(--uu-light-gray);
+  --surface: var(--uu-light-gray);
+  min-height: 100vh;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  font-family: var(--uu-font);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  text-align: left;
+}
+
+
+.program-view, .program-view * { box-sizing: border-box; }
+h1, h2, h3 { line-height: 1.5; color: var(--text); font-weight: 500; }
+h1 { font-size: 2rem; margin: 0 0 .75rem; padding-bottom: .25rem; letter-spacing: .025rem; }
+h2 { font-size: 1.6rem; margin: 0 0 .5rem; }
+h3 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+p { margin: 0 0 0.9375rem; }
+ul { padding-left: 1.625rem; }
 
 /* Textkolumn + innehållsförteckning */
 /* Originalets inre Sitevision-grid: 8/12 + 4/12 kolumner. */
