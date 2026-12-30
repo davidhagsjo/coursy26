@@ -240,10 +240,7 @@ footer p { font-size: 14px; }
 .notice { margin-top: 24px; padding-top: 16px; border-top: 1px solid #ccc; font-size: 12px; }
 
 /* Responsiv layout */
-@media (max-width: 991px) {
-  .page-layout { display: block; }
-  .side-menu { display: none; }
-}
+
 @media (max-width: 767px) {
   .content-layout { grid-template-columns: 1fr; gap: 20px; }
   .contents { position: static; grid-row: 1; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
@@ -278,7 +275,7 @@ footer p { font-size: 14px; }
 border:1px solid #999;border-radius:0;min-width:0;width:auto;color:var(--text);line-height:1.5;}
 .search-button{background:#333;color:#fff;border:1px solid #333;border-radius:0 4px 4px 0;padding:.45rem .8rem;letter-spacing:.05em;text-transform:uppercase;margin-left:-.2rem;z-index:2;}
 .filter-container{display:grid;gap:.25em;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;margin:1.25rem 0;}
-@media(min-width:768px){.filter-container{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(min-width:50em){.filter-container{grid-template-columns:repeat(5,minmax(0,1fr));}}
 .filter-button,.more-filters{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.45rem .8rem;font-size:1rem;line-height:1.5;letter-spacing:.05em;border:3px solid #e5e5e5;border-radius:4px;text-align:center;background:#e5e5e5;color:#333;min-width:0;overflow-wrap:anywhere;}
 .more-filters{background:transparent;border-color:transparent;color:var(--text);}
 .filter-button:hover,.more-filters:hover,.search-button:hover{background:#595959;border-color:#595959;color:#fff;}
@@ -291,5 +288,55 @@ border:1px solid #999;border-radius:0;min-width:0;width:auto;color:var(--text);l
 .search-content .arrow { display:inline-block; width:9px; height:9px; flex-shrink:0; border-bottom:2px solid currentColor; border-right:2px solid currentColor; transform:rotate(45deg); margin-bottom:5px; }
 .search-content .arrow.up { transform:rotate(225deg); margin-bottom:-4px; }
 .search-content { padding-bottom: 24px; }
+
+@media screen and (max-width: 50em) {
+  /* Staplar sidomenyn/innehållet och döljer sidomenyn vid samma bredd som headern */
+  .page-layout {
+    display: block;
+  }
+  .side-menu {
+    display: none;
+  }
+
+  /* Mindre marginaler runt innehållet */
+  .container {
+    padding: 0 1rem;
+  }
+
+  .breadcrumbs {
+    padding: 0.75rem 0 1rem;
+  }
+
+  /* Sökfältet: stapla input och knapp eller gör dem bekvämare på smal skärm */
+  .search-form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .search-button {
+    margin-left: 0;
+    border-radius: 4px;
+    width: 100%;
+    padding: 0.7rem;
+  }
+
+  /* Filterknapparna lägger sig i 2 kolumner (eller 1 om skärmen är väldigt smal) */
+  .filter-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Programkorten: stapla vertikalt med lite luft emellan */
+  .program-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Sidfoten staplas på höjden */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
 
 </style>

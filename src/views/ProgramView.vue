@@ -308,7 +308,7 @@ p { margin: 0 0 15px; }
 ul { padding-left: 26px; }
 /* Vue/Vite kan ha en global #app med maxbredd och padding.
    Begränsa ändringen till den route där denna vy visas. */
-:global(#app:has(.sts-view)) {
+:global(#app:has(.program-view)) {
   width: 100%;
   max-width: none;
   padding: 0;
@@ -348,7 +348,7 @@ ul { padding-left: 26px; }
    24 px mellanrum motsvarar originalets Bootstrap-gutter. */
 .page-layout { display: grid; grid-template-columns: minmax(0, calc(25% - 18px)) minmax(0, 1fr); gap: 24px; align-items: start; }
 .page-layout > main { width: 100%; max-width: none; min-width: 0; margin: 0; }
-.sts-view > header, .sts-view > footer { width: 100%; max-width: none; margin-inline: 0; }
+.program-view > header, .program-view > footer { width: 100%; max-width: none; margin-inline: 0; }
 .side-menu { border-top: 1px solid var(--line); }
 .side-menu ul, .contents ul { list-style: none; padding: 0; margin: 0; }
 .side-menu li { border-bottom: 1px solid var(--line); min-height: 48px; padding: 12px; font-size: 14px; }
@@ -394,27 +394,65 @@ footer h3 { margin-top: 0; }
 footer p { font-size: 14px; }
 .notice { margin-top: 24px; padding-top: 16px; border-top: 1px solid #ccc; font-size: 12px; }
 
-/* Responsiv layout */
-@media (max-width: 991px) {
-  .page-layout { display: block; }
-  .side-menu { display: none; }
-}
-@media (max-width: 767px) {
-  .content-layout { grid-template-columns: 1fr; gap: 20px; }
-  .contents { position: static; grid-row: 1; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-  .contents ul { columns: 2; }
-}
-@media (max-width: 650px) {
-  .header-inner { min-height: 100px; }
-  .header-options { gap: 12px; font-size: 12px; }
-  .top-bar .container { padding: 0; }
-  .top-bar span { padding: 5px 8px; }
-  h1 { font-size: 25px; }
-  h2 { font-size: 21px; }
-  .credits { font-size: 18px; }
-  .intro { font-size: 16px; }
-  .extra-cards, .footer-grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* Responsiv layout – synkad med headerns 50em-brytpunkt */
+@media screen and (max-width: 50em) {
+  .program-view::before {
+    position: absolute;
+    bottom: 0;
+  }
+
+  /* Stapla sidomeny / innehåll och dölj sidomenyn */
+  .page-layout {
+    display: block;
+  }
+  .side-menu {
+    display: none;
+  }
+
+  /* Mindre luft runt om på mobil */
+  .container {
+    padding: 0 1rem;
+  }
+  .breadcrumbs {
+    padding: 0.75rem 0 1rem;
+  }
+
+  /* Flytta "Innehåll på sidan" ovanför brödtexten */
+  .content-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .contents {
+    position: static;
+    grid-row: 1;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+  }
+  .contents ul {
+    columns: 2;
+  }
+
+  /* Anpassa textstorlekar och kort */
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  .intro { font-size: 1rem; margin: 1rem 0 1.5rem; padding: 1rem 0; }
+  .extra-cards, .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .admission-tabs span {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  /* Undvik att hover-zoom på flip-card sticker utanför skärmkanten på mobil */
+  .flip-card:hover {
+    transform: none;
+  }
 }
 
 </style>
