@@ -256,8 +256,8 @@ footer p { font-size: 14px; }
   background-size: 2em;
   flex-grow: 1;
   padding: 0.8rem 1.25rem 0.8rem 2.75rem;
-  width: 100%; 
-border:1px solid var(--uu-light-gray);border-radius:0;min-width:0;width:auto;color:var(--text);line-height:1.5;}
+  width: 100%;
+  border:1px solid var(--uu-light-gray);border-radius:0;min-width:0;width:auto;color:var(--text);line-height:1.5;}
 .search-button{background:var(--uu-black);color:var(--uu-white);border:1px solid var(--uu-black);border-radius:0 4px 4px 0;padding:.45rem .8rem;letter-spacing:.05em;text-transform:uppercase;margin-left:-.2rem;z-index:2;}
 .filter-container{display:grid;gap:.25em;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;margin:1.25rem 0;}
 @media(min-width:768px){.filter-container{grid-template-columns:repeat(5,minmax(0,1fr));}}

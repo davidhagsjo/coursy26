@@ -282,7 +282,6 @@ export default {
   text-align: left;
 }
 
-
 .program-view, .program-view * { box-sizing: border-box; }
 h1, h2, h3 { line-height: 1.5; color: var(--text); font-weight: 500; }
 h1 { font-size: 2rem; margin: 0 0 .75rem; padding-bottom: .25rem; letter-spacing: .025rem; }
