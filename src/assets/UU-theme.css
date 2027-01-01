@@ -477,3 +477,50 @@
   }
 }
 
+/* Chatt-ruta på programsidan */
+.uu-program-chat-box {
+  background-color: var(--uu-light-gray);
+  border: 1px solid var(--uu-gray);
+  border-left: 4px solid var(--uu-red);
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin: 1.5rem 0 3rem;
+}
+
+.uu-program-chat-box h3 {
+  margin: 0 0 0.9rem;
+  color: var(--uu-black);
+}
+
+.uu-program-chat-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.uu-program-chat-btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--uu-btn-bg);
+  color: var(--uu-white);
+  border: 1px solid var(--uu-btn-border);
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.15s;
+}
+
+.uu-program-chat-btn:hover {
+  background-color: var(--uu-dark-gray);
+}
+
+.uu-program-chat-btn.secondary {
+  background-color: var(--uu-white);
+  color: var(--uu-black);
+  border: 1px solid var(--uu-gray);
+}
+
+.uu-program-chat-btn.secondary:hover {
+  background-color: var(--uu-card-bg);
+}
+
