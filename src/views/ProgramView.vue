@@ -134,8 +134,23 @@
           <article><h3>Antagen eller reserv</h3><p>Information om programstart och registrering.</p></article>
           <article><h3>Student vid universitetet</h3><p>Information för dig som redan studerar.</p></article>
         </div>
-      </main>
-    </div>
+
+      <div class="uu-program-chat-box">
+  <h3>Har du frågor om utbildningen?</h3>
+  <div class="uu-program-chat-buttons">
+    <router-link :to="{ path: '/lobby/', query: { expert: expertId } }" class="uu-program-chat-btn">
+      <span class="uu-status-dot" :class="onlineExperts[expertId] ? 'uu-online' : 'uu-offline'"></span>
+      Chatta med student på programmet
+    </router-link>
+    <router-link :to="{ path: '/lobby/', query: { expert: 'SYV' } }" class="uu-program-chat-btn secondary">
+      <span class="uu-status-dot" :class="onlineExperts['SYV'] ? 'uu-online' : 'uu-offline'"></span>
+      Chatta med studievägledare (SYV)
+    </router-link>
+  </div>
+</div>
+
+</main>
+</div>
   
     <footer>
       <div class="container">
@@ -157,6 +172,9 @@ import Card from '../components/OneCardView.vue'
 import BarDiagram from '../components/BarDiagram.vue'
 import DiagramView from '../components/DiagramView.vue'
 import { uiLabels, lang } from '@/language.js';
+import io from 'socket.io-client';
+const socket = io(`http://${window.location.hostname}:3000`);
+
 
 export default {
   name: "ProgramView",
@@ -174,15 +192,40 @@ export default {
             isFlipping: false,
             uiLabels,
             lang,
+            onlineExperts: {}
         }
     },
     computed: {
         cards() {
           const cardsData = this.lang === "sv" ? cardsDataSv : cardsDataEn;
             return [cardsData[this.$route.params.id]]
+        },
+        expertId() {
+          const codeMap = {
+            TEL2Y: 'E',
+            TST2Y: 'STS',
+            TES2Y: 'ES',
+            TIE2Y: 'I',
+            TIT2Y: 'IT',
+            TKT2Y: 'K',
+            TMB2Y: 'X',
+            TMV2Y: 'W',
+            TTF2Y: 'F',
+            TTM2Y: 'F',
+            TMA2Y: 'TM'
+          };
+          return codeMap[this.$route.params.id] || this.$route.params.id;
         }
       
     },
+
+        created: function () {
+      socket.on('onlineExpertsUpdate', (experts) => {
+        this.onlineExperts = experts;
+      });
+      socket.emit('getExpertStatus');
+    },
+
 
     methods: {
       flipCard: function (event) {
