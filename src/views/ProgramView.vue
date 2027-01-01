@@ -39,7 +39,7 @@
               <div class="cardItem">
                 <DiagramView v-bind:programID="$route.params.id" v-on:click.stop/> 
                 <button v-on:click.stop = "flipCard" class="flip-button" v-bind:title = "uiLabels.flipTitleBack">
-                    x
+                    <img src="/img/flip-back-arrow.svg" class="flip-arrow">
                 </button>
               </div>
             </div>
@@ -306,6 +306,14 @@ export default {
     background: rgba(0, 0, 0, 0.85);
     cursor: pointer;
 }
+
+.flip-arrow {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: middle;
+    filter: invert(1);
+}
+
 
 /* Grundinställningar – typografiska värden och färger från det bifogade UU-designsystemet 8.0.1. */
 .program-view {
