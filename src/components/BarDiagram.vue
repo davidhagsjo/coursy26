@@ -345,6 +345,7 @@ export default {
 .legendItem {
     display: flex;
     align-items: flex-start;
+    text-align: left;
     gap: 0.5rem;
     font-size: 0.8rem;
 }

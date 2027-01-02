@@ -43,6 +43,11 @@
       <div class="uu-chat-header">
         <h2>Chatt med {{ this.pollId }}</h2>
       </div>
+      <div v-if="experts.find(e => e.id === pollId && !e.online)" class="uu-banner" style="margin-bottom: 1rem; text-align: left;">
+    <strong>Experten är offline just nu</strong>
+    <p style="margin: 0.25rem 0 0;">Skriv gärna din fråga nedan och lämna fliken öppen – så fort någon loggar in ser de din chatt och svarar!</p>
+  </div>
+
   <div class="uu-chat-box">
     <div v-for="(msg, index) in messages" v-bind:key="index" class="uu-msg"
     v-bind:class="msg.sender === userName ? 'uu-msg-own' : 'uu-msg-other'">
@@ -108,6 +113,10 @@ export default {
       this.chatState = statusObj.status;
       this.queuePosition = statusObj.position || 0;
     });
+    if (this.$route.query.expert) {
+    this.pollId = this.$route.query.expert;
+    }
+
     socket.on("chatEnded", () => {
       this.chatState = "ended";
     })
@@ -117,11 +126,6 @@ export default {
     participateInPoll: function () {
       if (!this.userName || !this.pollId) {
         alert("Ange namn och välj programkod");
-        return;
-      }
-      const selectedExpert = this.experts.find(expert => expert.id === this.pollId);
-      if (!selectedExpert || !selectedExpert.online) {
-        alert("Den valda experten är inte online, välj en som är online (grön prick)!");
         return;
       }
       socket.emit("requestChat", {

@@ -185,6 +185,13 @@ export default {
       }
       this.messagesByRoom[msg.roomId].push(msg);
     });
+        socket.on("chatHistory", history => {
+      if (history && history.length > 0) {
+        const roomId = history[0].roomId;
+        this.messagesByRoom[roomId] = [...history];
+      }
+    });
+
   },
   methods: {
     createPoll: function () {

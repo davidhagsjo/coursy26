@@ -102,55 +102,53 @@ onBeforeUnmount(() => {
   border-bottom: 1px solid var(--uu-light-gray);
 }
 
-  .logo img {
-    height:6rem;
-    vertical-align: bottom;
-    margin-right: 0.5rem; 
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
+.logo img {
+  height:6rem;
+  vertical-align: bottom;
+  margin-right: 0.5rem; 
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
 
-  .languageButton {
-    background: transparent;
-    color: var(--uu-black);
-    width: auto;
-    height: 3rem;
-    padding: 0 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border-radius: 6px;
-    border: none;
-    transition: 0.15s;
+.languageButton {
+  background: transparent;
+  color: var(--uu-black);
+  width: auto;
+  height: 3rem;
+  padding: 0 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 6px;
+  border: none;
+  transition: 0.15s;
+}
 
-  }
-
-  .languageButton:hover{
+.languageButton:hover{
   background-color:var(--uu-black);
   color: var(--uu-white);
-  }
+}
 
-  .languagetext {
-    font-family: var(--uu-font);
-    font-size: 1rem;
-    white-space: nowrap;
-  }
+.languagetext {
+  font-family: var(--uu-font);
+  font-size: 1rem;
+  white-space: nowrap;
+}
 
-  .globe-icon {
-    width: 2.2rem;
-    height: 2.2rem;
-    object-fit: contain;
-    filter: invert(1);
-    transition: filter 0.15s ease;
-  }
+.globe-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: contain;
+  filter: invert(1);
+  transition: filter 0.15s ease;
+}
 
-  .languageButton:hover .globe-icon {
+.languageButton:hover .globe-icon {
   filter: invert(0); 
 }
 
 @media (prefers-color-scheme: dark) {
-  
   .globe-icon {
     filter: invert(0); 
   }
@@ -160,34 +158,34 @@ onBeforeUnmount(() => {
   }
 }
 
-  .header-action {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
+.header-action {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
 
-  .menuButton {
-    display: none;
-    background: transparent;
-    font-size: 2.2rem;
-    height: 3rem;
-    width: 3rem;
-    padding: 0 1rem;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    border-radius: 10%;
-    border: none;
-    transition: 0.15s;
-    color: var(--uu-black);
-  }
+.menuButton {
+  display: none;
+  background: transparent;
+  font-size: 2.2rem;
+  height: 3rem;
+  width: 3rem;
+  padding: 0 1rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10%;
+  border: none;
+  transition: 0.15s;
+  color: var(--uu-black);
+}
 
-  .menuButton:hover {
-    background-color: var(--uu-black);;
-    color: var(--uu-white);
-  }
+.menuButton:hover {
+  background-color: var(--uu-black);;
+  color: var(--uu-white);
+}
 
-  .nav-spacer {
+.nav-spacer {
   height: 2em;
   transition: height 0.15s ease-in-out;
 }

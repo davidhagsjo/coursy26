@@ -1,5 +1,6 @@
 let onlineExperts = {};
 let queues = {};
+let chatHistory = {};
 
 function sockets(io, socket, data, staticData) {
   
@@ -8,12 +9,16 @@ function sockets(io, socket, data, staticData) {
   });
 
   socket.on('createPoll', function(d) {
-    data.createPoll(d.pollId, d.lang)
+    data.createPoll(d.pollId, d.lang);
     socket.emit('pollData', data.getPoll(d.pollId));
     onlineExperts[d.pollId] = socket.id;
-    queues[d.pollId] = [];
+    if (!queues[d.pollId]) {
+      queues[d.pollId] = [];
+    }
     io.emit('onlineExpertsUpdate', onlineExperts);
+    updateQueue(io, d.pollId);
   });
+
 
   socket.on('requestChat', function(d) {
     const roomId = d.expertID + "_" + socket.id;
@@ -30,17 +35,25 @@ function sockets(io, socket, data, staticData) {
 
   socket.on('joinPrivateRoom', function(roomId) {
     socket.join(roomId);
+    if (chatHistory[roomId]) {
+      socket.emit('chatHistory', chatHistory[roomId]);
+    }
   });
 
+
   socket.on('sendChatMessage', function(d) {
-    io.to(d.roomId).emit('chatMessage',d);
+    if (!chatHistory[d.roomId]) chatHistory[d.roomId] = [];
+    chatHistory[d.roomId].push(d);
+    io.to(d.roomId).emit('chatMessage', d);
   });
+
 
   socket.on('closeChat', function(d) {
     if (!queues[d.expertID]) return;
     queues[d.expertID] = queues[d.expertID].filter(v => v.roomId !== d.roomId);
     io.to(d.roomId).emit('chatEnded');
     updateQueue(io, d.expertID);
+    delete chatHistory[d.roomId];
   });
 
   socket.on('getExpertStatus', function() {
